@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuppictr — Презентация</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #0a0a0a;
+      --paper: #f7f5f0;
+      --warm: #ede9e0;
+      --muted: #9e9a93;
+      --accent: #c8a97e;
+      --border: rgba(10, 10, 10, 0.1);
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+    }
+
+    .display {
+      font-family: 'DM Serif Display', serif;
+    }
+
+    .italic {
+      font-style: italic;
+    }
+
+    /* ── Slide Engine ─────────────────────────────── */
+    #deck {
+      position: fixed;
+      inset: 0;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 78px 7vw 62px;
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    /* ── Nav bar ──────────────────────────────────── */
+    #topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 7vw;
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ── Slide counter & dots ─────────────────────── */
+    #slide-counter {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+
+    /* ── Arrows ───────────────────────────────────── */
+    #arrow-prev,
+    #arrow-next {
+      position: fixed;
+      top: 50%;
+      z-index: 100;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      transform: translateY(-50%);
+    }
+
+    #arrow-prev {
+      left: 24px;
+    }
+
+    #arrow-next {
+      right: 24px;
+    }
+
+    #arrow-prev:hover,
+    #arrow-next:hover {
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    /* ── Pill badge ───────────────────────────────── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pill-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── Cards & utils ────────────────────────────── */
+    .card {
+      border-radius: 18px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+    }
+
+    .check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .check-w {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .feat-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid;
+    }
+
+    /* ── Progress ─────────────────────────────────── */
+    .pbar-track {
+      height: 4px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .pbar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 0;
+    }
+
+    /* ── Grid bg ──────────────────────────────────── */
+    .grid-bg {
+      background-image: linear-gradient(rgba(10, 10, 10, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10, 10, 10, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .grid-bg-w {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* ── Animations ──────────────────────────────── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .au {
+      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .d1 {
+      animation-delay: 0.08s;
+    }
+
+    .d2 {
+      animation-delay: 0.18s;
+    }
+
+    .d3 {
+      animation-delay: 0.28s;
+    }
+
+    .d4 {
+      animation-delay: 0.38s;
+    }
+
+    .d5 {
+      animation-delay: 0.48s;
+    }
+
+    .d6 {
+      animation-delay: 0.58s;
+    }
+
+    /* ── Scroll hint ─────────────────────────────── */
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0)
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(6px)
+      }
+    }
+
+    /* ── Responsive ──────────────────────────────── */
+    @media (max-width: 860px) {
+      .two-col {
+        flex-direction: column !important;
+      }
+
+      .hide-sm {
+        display: none !important;
+      }
+
+      .slide {
+        padding: 80px 5vw 70px;
+      }
+
+      #arrow-prev,
+      #arrow-next {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <a class="logo" href="#" style="color:white;">yuppictr</a>
+    <div style="font-size:0.78rem;color:rgba(255,255,255,0.3);font-weight:500;letter-spacing:0.04em;" id="slide-label">
+      Обложка</div>
+    <div style="width:90px;"></div>
+  </div>
+
+  <!-- DECK -->
+  <div id="deck">
+
+    <!-- ════════════════════════════════════
+  SLIDE 1 · HERO
+════════════════════════════════════ -->
+    <div class="slide grid-bg-w" id="s0" style="background:var(--ink);">
+      <div
+        style="position:absolute;top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(200,169,126,0.1) 0%,transparent 70%);pointer-events:none;">
+      </div>
+      <div style="max-width:860px;">
+        <div class="pill au"
+          style="border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.05);margin-bottom:28px;">
+          <span class="pill-dot"></span>Платформа нового поколения · 2025
+        </div>
+        <h1 class="display au d1"
+          style="font-size:clamp(3.2rem,7vw,6.5rem);line-height:1.0;letter-spacing:-0.03em;color:white;margin-bottom:24px;">
+          Обучайте.<br><span class="italic" style="color:var(--accent);">Вовлекайте.</span><br>Масштабируйте.
+        </h1>
+        <p class="au d2"
+          style="font-size:1.15rem;color:rgba(255,255,255,0.4);max-width:560px;line-height:1.7;margin-bottom:44px;font-weight:300;">
+          Yuppictr — полноценная платформа для онлайн-школ, университетов и корпоративных академий. От первого курса до
+          тысячи студентов.
+        </p>
+
+      </div>
+      <!-- Slide count big -->
+      <div
+        style="position:absolute;right:7vw;bottom:28px;font-size:0.75rem;color:rgba(255,255,255,0.2);font-weight:600;letter-spacing:0.08em;">
+        01 / 14</div>
+    </div>
+
+
+    <!-- ════════════════════════════════════
+  SLIDE 2 · ПОЧЕМУ МЫ
+════════════════════════════════════ -->
+    <div class="slide grid-bg-w" id="s1why" style="background:var(--ink);">
+      <div style="max-width:1100px;width:100%;">
+        <div class="pill au"
+          style="border:1px solid rgba(200,169,126,0.3);color:var(--accent);background:rgba(200,169,126,0.07);margin-bottom:20px;">
+          <span class="pill-dot"></span>Почему Yuppictr</div>
+        <h2 class="display au d1"
+          style="font-size:clamp(2rem,3.8vw,3.4rem);line-height:1.05;letter-spacing:-0.03em;color:white;margin-bottom:10px;">
+          Чем мы лучше<br><span class="italic" style="color:var(--accent);">других платформ?</span>
+        </h2>
+        <p class="au d2"
+          style="color:rgba(255,255,255,0.38);font-size:0.9rem;margin-bottom:26px;font-weight:300;max-width:620px;line-height:1.6;">
+          Moodle требует IT-отдел. Google Classroom не масштабируется. Telegram-бот — это не платформа для роста.
+          Yuppictr создан для вашего рынка и вашего роста.</p>
+
+        <!-- Comparison grid -->
+        <div class="au d3"
+          style="display:grid;grid-template-columns:1fr 180px 110px 130px 110px;gap:0;max-width:940px;font-size:0.8rem;">
+          <!-- Header -->
+          <div
+            style="padding:10px 14px;color:rgba(255,255,255,0.28);font-weight:700;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,0.08);">
+            Возможность</div>
+          <div
+            style="padding:10px 14px;text-align:center;background:rgba(200,169,126,0.1);border:1px solid rgba(200,169,126,0.22);border-bottom:none;border-radius:10px 10px 0 0;color:var(--accent);font-weight:800;font-size:0.78rem;">
+            Yuppictr</div>
+          <div
+            style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.28);font-weight:600;font-size:0.72rem;border-bottom:1px solid rgba(255,255,255,0.08);">
+            Moodle</div>
+          <div
+            style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.28);font-weight:600;font-size:0.72rem;border-bottom:1px solid rgba(255,255,255,0.08);">
+            Google Class.</div>
+          <div
+            style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.28);font-weight:600;font-size:0.72rem;border-bottom:1px solid rgba(255,255,255,0.08);">
+            Telegram-бот</div>
+          <!-- Row 1 -->
+          <div
+            style="padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.65);font-weight:500;">
+            ⚡ Запуск без IT-отдела</div>
+          <div
+            style="padding:9px 14px;text-align:center;background:rgba(200,169,126,0.06);border-left:1px solid rgba(200,169,126,0.22);border-right:1px solid rgba(200,169,126,0.22);border-bottom:1px solid rgba(200,169,126,0.1);color:#4ade80;font-weight:700;">
+            ✓ 47 минут</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,80,80,0.7);font-weight:600;">
+            ✗ Недели</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:#facc15;font-weight:600;">
+            ~ Дни</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:#facc15;font-weight:600;">
+            ~ Дни</div>
+          <!-- Row 2 -->
+          <div
+            style="padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.65);font-weight:500;">
+            🎮 Геймификация (XP, стрики, бейджи)</div>
+          <div
+            style="padding:9px 14px;text-align:center;background:rgba(200,169,126,0.06);border-left:1px solid rgba(200,169,126,0.22);border-right:1px solid rgba(200,169,126,0.22);border-bottom:1px solid rgba(200,169,126,0.1);color:#4ade80;font-weight:700;">
+            ✓ Полная</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,80,80,0.7);font-weight:600;">
+            ✗ Нет</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,80,80,0.7);font-weight:600;">
+            ✗ Нет</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,80,80,0.7);font-weight:600;">
+            ✗ Нет</div>
+          <!-- Row 3 -->
+          <div
+            style="padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.65);font-weight:500;">
+            💳 Оплата через Payme (UZ рынок)</div>
+          <div
+            style="padding:9px 14px;text-align:center;background:rgba(200,169,126,0.06);border-left:1px solid rgba(200,169,126,0.22);border-right:1px solid rgba(200,169,126,0.22);border-bottom:1px solid rgba(200,169,126,0.1);color:#4ade80;font-weight:700;">
+            ✓ Из коробки</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,80,80,0.7);font-weight:600;">
+            ✗ Нет</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,80,80,0.7);font-weight:600;">
+            ✗ Нет</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,80,80,0.7);font-weight:600;">
+            ✗ Нет</div>
+          <!-- Row 4 -->
+          <div
+            style="padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.65);font-weight:500;">
+            📊 Аналитика прогресса студентов</div>
+          <div
+            style="padding:9px 14px;text-align:center;background:rgba(200,169,126,0.06);border-left:1px solid rgba(200,169,126,0.22);border-right:1px solid rgba(200,169,126,0.22);border-bottom:1px solid rgba(200,169,126,0.1);color:#4ade80;font-weight:700;">
+            ✓ Полная</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:#facc15;font-weight:600;">
+            ~ Базовая</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:#facc15;font-weight:600;">
+            ~ Базовая</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,80,80,0.7);font-weight:600;">
+            ✗ Нет</div>
+          <!-- Row 5 -->
+          <div
+            style="padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.65);font-weight:500;">
+            🏛 Модуль для университетов</div>
+          <div
+            style="padding:9px 14px;text-align:center;background:rgba(200,169,126,0.06);border-left:1px solid rgba(200,169,126,0.22);border-right:1px solid rgba(200,169,126,0.22);border-bottom:1px solid rgba(200,169,126,0.1);color:#4ade80;font-weight:700;">
+            ✓ Специальный</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:#facc15;font-weight:600;">
+            ~ Сложно</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,80,80,0.7);font-weight:600;">
+            ✗ Нет</div>
+          <div
+            style="padding:9px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,80,80,0.7);font-weight:600;">
+            ✗ Нет</div>
+          <!-- Row 6 -->
+          <div style="padding:9px 14px;color:rgba(255,255,255,0.65);font-weight:500;">🌐 Поддержка на русском и
+            узбекском</div>
+          <div
+            style="padding:9px 14px;text-align:center;background:rgba(200,169,126,0.06);border-left:1px solid rgba(200,169,126,0.22);border-right:1px solid rgba(200,169,126,0.22);border-bottom:1px solid rgba(200,169,126,0.1);border-radius:0 0 10px 10px;color:#4ade80;font-weight:700;">
+            ✓ RU / UZ</div>
+          <div style="padding:9px 14px;text-align:center;color:rgba(255,80,80,0.7);font-weight:600;">✗ EN only</div>
+          <div style="padding:9px 14px;text-align:center;color:rgba(255,80,80,0.7);font-weight:600;">✗ EN only</div>
+          <div style="padding:9px 14px;text-align:center;color:#facc15;font-weight:600;">~ Любой</div>
+        </div>
+
+        <div class="au d5" style="margin-top:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;"><span
+              style="width:10px;height:10px;border-radius:2px;background:#4ade80;display:inline-block;"></span><span
+              style="font-size:0.72rem;color:rgba(255,255,255,0.38);">Полная поддержка</span></div>
+          <div style="display:flex;align-items:center;gap:6px;"><span
+              style="width:10px;height:10px;border-radius:2px;background:#facc15;display:inline-block;"></span><span
+              style="font-size:0.72rem;color:rgba(255,255,255,0.38);">Частичная / сложная</span></div>
+          <div style="display:flex;align-items:center;gap:6px;"><span
+              style="width:10px;height:10px;border-radius:2px;background:rgba(255,80,80,0.7);display:inline-block;"></span><span
+              style="font-size:0.72rem;color:rgba(255,255,255,0.38);">Отсутствует</span></div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:28px;font-size:0.75rem;color:rgba(255,255,255,0.2);font-weight:600;letter-spacing:0.08em;">
+        02 / 14</div>
+    </div>
+
+
+    <!-- ════════════════════════════════════
+  SLIDE 3 · ПРОБЛЕМА
+════════════════════════════════════ -->
+    <div class="slide grid-bg" id="s1" style="background:var(--paper);">
+      <div style="max-width:1100px;width:100%;">
+        <div class="pill au"
+          style="border:1px solid var(--border);color:var(--muted);background:transparent;margin-bottom:28px;"><span
+            class="pill-dot"></span>Проблема</div>
+        <h2 class="display au d1"
+          style="font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.05;letter-spacing:-0.03em;margin-bottom:48px;max-width:720px;">
+          Онлайн-обучение сегодня — <span class="italic" style="color:var(--accent);">это хаос</span>
+        </h2>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px;">
+          <div class="card au d1"
+            style="padding:26px 28px;background:white;border:1px solid var(--border);display:flex;gap:16px;">
+            <div
+              style="width:36px;height:36px;border-radius:10px;background:rgba(200,169,126,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;">
+              🔀</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:5px;">Инструменты разбросаны</div>
+              <div style="color:var(--muted);font-size:0.83rem;line-height:1.55;">Telegram, Notion, Zoom, Google Sheets
+                — студент не понимает куда смотреть. Преподаватель тратит 30% времени на администрирование.</div>
+            </div>
+          </div>
+          <div class="card au d2"
+            style="padding:26px 28px;background:white;border:1px solid var(--border);display:flex;gap:16px;">
+            <div
+              style="width:36px;height:36px;border-radius:10px;background:rgba(200,169,126,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;">
+              📉</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:5px;">Нет аналитики</div>
+              <div style="color:var(--muted);font-size:0.83rem;line-height:1.55;">Кто учится? Кто отстаёт? Кто близок к
+                отчислению? Ответ: непонятно. Решения принимаются вслепую, деньги теряются.</div>
+            </div>
+          </div>
+          <div class="card au d3"
+            style="padding:26px 28px;background:white;border:1px solid var(--border);display:flex;gap:16px;">
+            <div
+              style="width:36px;height:36px;border-radius:10px;background:rgba(200,169,126,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;">
+              😴</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:5px;">Низкая вовлечённость</div>
+              <div style="color:var(--muted);font-size:0.83rem;line-height:1.55;"><strong style="color:var(--ink);">68%
+                  студентов</strong> бросают курсы на полпути. Нет мотивации, нет прогресса — нет результата и нет
+                повторных покупок.</div>
+            </div>
+          </div>
+          <div class="card au d4"
+            style="padding:26px 28px;background:white;border:1px solid var(--border);display:flex;gap:16px;">
+            <div
+              style="width:36px;height:36px;border-radius:10px;background:rgba(200,169,126,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;">
+              💸</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:5px;">Масштабирование = боль</div>
+              <div style="color:var(--muted);font-size:0.83rem;line-height:1.55;">10 студентов — окей. 100 студентов —
+                хаос. Ручные доступы, оплаты, сертификаты. Рост останавливается из-за операционной перегрузки.</div>
+            </div>
+          </div>
+          <!-- 5th card — full width, piracy alert -->
+          <div class="card au d5"
+            style="padding:22px 28px;background:#fff5f5;border:1px solid #fecaca;display:flex;gap:16px;grid-column:span 2;">
+            <div
+              style="width:36px;height:36px;border-radius:10px;background:rgba(239,68,68,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;flex-shrink:0;">
+              🔓</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:4px;color:#991b1b;">Курсы сливают — и никто не
+                знает кто</div>
+              <div style="color:#b91c1c;font-size:0.83rem;line-height:1.55;">Студент оплачивает курс → скачивает видео →
+                распространяет в Telegram. Без системы доступа и аудита вы не знаете кто слил, когда и откуда. Деньги
+                потеряны, контент скомпрометирован.</div>
+            </div>
+            <div
+              style="display:flex;flex-direction:column;justify-content:center;gap:4px;flex-shrink:0;text-align:right;">
+              <div
+                style="font-size:0.72rem;color:#b91c1c;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">
+                Реальная угроза</div>
+              <div style="font-size:1.4rem;font-weight:800;color:#991b1b;font-family:monospace;">≈ 30–40%</div>
+              <div style="font-size:0.72rem;color:#b91c1c;">курсов утекают без защиты</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:var(--muted);font-weight:600;letter-spacing:0.08em;">
+        02 / 13</div>
+    </div>
+
+    <!-- ════════════════════════════════════
+  SLIDE 3 · РЕШЕНИЕ
+════════════════════════════════════ -->
+    <div class="slide" id="s2" style="background:var(--ink);">
+      <div style="max-width:1100px;width:100%;">
+        <div class="pill au"
+          style="border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.05);margin-bottom:28px;">
+          <span class="pill-dot"></span>Решение</div>
+        <h2 class="display au d1"
+          style="font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.05;letter-spacing:-0.03em;color:white;margin-bottom:16px;">
+          Одна платформа.<br><span class="italic" style="color:var(--accent);">Всё в одном месте.</span>
+        </h2>
+        <p class="au d2"
+          style="color:rgba(255,255,255,0.4);font-size:1.05rem;margin-bottom:48px;font-weight:300;max-width:600px;line-height:1.65;">
+          Yuppictr объединяет контент, студентов, оплату, аналитику и геймификацию в единой экосистеме — из коробки.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;">
+          <div class="au d2"
+            style="padding:28px;border:1px solid rgba(255,255,255,0.1);border-radius:18px;background:rgba(255,255,255,0.04);">
+            <div style="font-size:2rem;margin-bottom:14px;">📚</div>
+            <div style="font-weight:700;color:white;font-size:1.05rem;margin-bottom:8px;">Контент</div>
+            <div style="color:rgba(255,255,255,0.4);font-size:0.83rem;line-height:1.55;">6 типов уроков, треки, когорты,
+              drip-контент, сертификаты. Любая сложность и формат.</div>
+          </div>
+          <div class="au d3"
+            style="padding:28px;border:1px solid rgba(255,255,255,0.1);border-radius:18px;background:rgba(255,255,255,0.04);">
+            <div style="font-size:2rem;margin-bottom:14px;">👥</div>
+            <div style="font-weight:700;color:white;font-size:1.05rem;margin-bottom:8px;">Управление</div>
+            <div style="color:rgba(255,255,255,0.4);font-size:0.83rem;line-height:1.55;">RBAC роли, мультиарендность,
+              приглашения, аналитика — для школ и университетов.</div>
+          </div>
+          <div class="au d4"
+            style="padding:28px;border:1px solid rgba(255,255,255,0.1);border-radius:18px;background:rgba(255,255,255,0.04);">
+            <div style="font-size:2rem;margin-bottom:14px;">🎮</div>
+            <div style="font-weight:700;color:white;font-size:1.05rem;margin-bottom:8px;">Геймификация</div>
+            <div style="color:rgba(255,255,255,0.4);font-size:0.83rem;line-height:1.55;">XP, streak, 25+ бейджей,
+              лидерборд, сертификаты с UUID. Студенты не бросают.</div>
+          </div>
+        </div>
+        <!-- Mini stats -->
+        <div class="au d5"
+          style="display:flex;gap:40px;margin-top:44px;padding-top:36px;border-top:1px solid rgba(255,255,255,0.08);">
+          <div>
+            <div class="display" style="font-size:2.4rem;color:var(--accent);">2 400+</div>
+            <div
+              style="font-size:0.78rem;color:rgba(255,255,255,0.3);margin-top:3px;letter-spacing:0.05em;text-transform:uppercase;">
+              Студентов</div>
+          </div>
+          <div>
+            <div class="display" style="font-size:2.4rem;color:var(--accent);">180+</div>
+            <div
+              style="font-size:0.78rem;color:rgba(255,255,255,0.3);margin-top:3px;letter-spacing:0.05em;text-transform:uppercase;">
+              Курсов</div>
+          </div>
+          <div>
+            <div class="display" style="font-size:2.4rem;color:var(--accent);">34</div>
+            <div
+              style="font-size:0.78rem;color:rgba(255,255,255,0.3);margin-top:3px;letter-spacing:0.05em;text-transform:uppercase;">
+              Организации</div>
+          </div>
+          <div>
+            <div class="display" style="font-size:2.4rem;color:var(--accent);">4.9★</div>
+            <div
+              style="font-size:0.78rem;color:rgba(255,255,255,0.3);margin-top:3px;letter-spacing:0.05em;text-transform:uppercase;">
+              Рейтинг</div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:rgba(255,255,255,0.2);font-weight:600;letter-spacing:0.08em;">
+        03 / 13</div>
+    </div>
+
+
+    <!-- ════════════════════════════════════
+  SLIDE 4 · КУРСЫ И ТРЕКИ
+════════════════════════════════════ -->
+    <div class="slide" id="s3" style="background:var(--paper);">
+      <div style="display:flex;gap:64px;align-items:center;max-width:1100px;width:100%;" class="two-col">
+        <div style="flex:1;min-width:0;">
+          <div class="pill au"
+            style="border:1px solid var(--border);color:var(--muted);background:transparent;margin-bottom:24px;"><span
+              class="pill-dot"></span>Контент</div>
+          <h2 class="display au d1"
+            style="font-size:clamp(2rem,4vw,3.6rem);line-height:1.1;letter-spacing:-0.025em;margin-bottom:28px;">
+            Структурированный контент<br><span class="italic" style="color:var(--accent);">любой сложности</span>
+          </h2>
+          <div style="display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border);">
+            <div class="feat-row au d2" style="border-color:var(--border);">
+              <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white"
+                  stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg></div>
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">6 форматов уроков</div>
+                <div style="color:var(--muted);font-size:0.81rem;margin-top:2px;">Текст · Видео · Квиз · Задание с
+                  проверкой · Файл · Live-эфир</div>
+              </div>
+            </div>
+            <div class="feat-row au d3" style="border-color:var(--border);">
+              <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white"
+                  stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg></div>
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">Треки и когорты</div>
+                <div style="color:var(--muted);font-size:0.81rem;margin-top:2px;">Пакеты курсов с milestones, self-paced
+                  или с датой старта/финиша</div>
+              </div>
+            </div>
+            <div class="feat-row au d4" style="border-color:var(--border);">
+              <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white"
+                  stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg></div>
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">Drip-контент</div>
+                <div style="color:var(--muted);font-size:0.81rem;margin-top:2px;">Уроки открываются по расписанию —
+                  через N дней после записи</div>
+              </div>
+            </div>
+            <div class="feat-row au d5" style="border-color:var(--border);">
+              <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white"
+                  stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg></div>
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">Сертификаты с UUID-верификацией</div>
+                <div style="color:var(--muted);font-size:0.81rem;margin-top:2px;">Каждый диплом уникален, работодатель
+                  проверяет по ссылке</div>
+              </div>
+            </div>
+            <div class="feat-row au d6" style="border-color:transparent;">
+              <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white"
+                  stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg></div>
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">Бесплатный превью урока</div>
+                <div style="color:var(--muted);font-size:0.81rem;margin-top:2px;">Конвертируйте незаписавшихся: покажи
+                  первые уроки бесплатно</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Track mock -->
+        <div class="au d3" style="flex:0 0 340px;background:var(--ink);border-radius:24px;padding:28px;color:white;"
+          class="hide-sm">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+            <div
+              style="width:36px;height:36px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">
+              📋</div>
+            <div>
+              <div style="font-weight:700;font-size:0.92rem;">Full-Stack Разработка</div>
+              <div style="color:rgba(255,255,255,0.38);font-size:0.72rem;">Трек · 3 курса · Сертификат</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
+            <div
+              style="padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.06);display:flex;align-items:center;gap:10px;">
+              <div
+                style="width:22px;height:22px;border-radius:6px;background:#22c55e;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg></div>
+              <div>
+                <div style="font-size:0.81rem;font-weight:600;">Python Basics</div>
+                <div style="font-size:0.68rem;color:rgba(255,255,255,0.38);">24 урока · Завершён ✓</div>
+              </div>
+            </div>
+            <div
+              style="padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.06);display:flex;align-items:center;gap:10px;">
+              <div
+                style="width:22px;height:22px;border-radius:6px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:800;color:white;flex-shrink:0;">
+                68</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.81rem;font-weight:600;">Flask & REST API</div>
+                <div style="height:3px;background:rgba(255,255,255,0.1);border-radius:2px;margin-top:5px;">
+                  <div style="height:3px;background:var(--accent);width:68%;border-radius:2px;"></div>
+                </div>
+              </div>
+            </div>
+            <div
+              style="padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.04);opacity:0.5;display:flex;align-items:center;gap:10px;">
+              <div
+                style="width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.75rem;">
+                🔒</div>
+              <div>
+                <div style="font-size:0.81rem;font-weight:600;">Frontend + React</div>
+                <div style="font-size:0.68rem;color:rgba(255,255,255,0.3);">Откроется 15 мая</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:7px;"><span
+                style="font-size:0.75rem;color:rgba(255,255,255,0.4);">Прогресс трека</span><span
+                style="font-size:0.85rem;font-weight:700;color:var(--accent);">52%</span></div>
+            <div style="height:4px;background:rgba(255,255,255,0.1);border-radius:2px;">
+              <div style="height:4px;background:var(--accent);width:52%;border-radius:2px;"></div>
+            </div>
+            <div style="margin-top:10px;font-size:0.72rem;color:rgba(255,255,255,0.35);">🏆 Сертификат после завершения
+              трека</div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:var(--muted);font-weight:600;letter-spacing:0.08em;">
+        04 / 13</div>
+    </div>
+
+
+    <!-- ════════════════════════════════════
+  SLIDE 5 · РОЛИ (RBAC)
+════════════════════════════════════ -->
+    <div class="slide" id="s4" style="background:var(--paper);">
+      <div style="max-width:1100px;width:100%;">
+        <div class="pill au"
+          style="border:1px solid var(--border);color:var(--muted);background:transparent;margin-bottom:24px;"><span
+            class="pill-dot"></span>Управление</div>
+        <h2 class="display au d1"
+          style="font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.08;letter-spacing:-0.025em;margin-bottom:14px;">
+          Умное управление <span class="italic" style="color:var(--accent);">для каждой роли</span>
+        </h2>
+        <p class="au d2" style="color:var(--muted);font-size:1rem;margin-bottom:36px;font-weight:300;">Иерархия прав с
+          нуля. Каждый видит ровно то, что ему нужно.</p>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+          <div class="card au d2" style="padding:24px;background:white;border:1px solid var(--border);">
+            <div style="font-size:1.6rem;margin-bottom:12px;">👑</div>
+            <div
+              style="font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">
+              Owner</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">Владелец платформы</div>
+            <div style="font-size:0.8rem;color:var(--muted);line-height:1.5;margin-bottom:12px;">Полный контроль над
+              всей платформой и организациями.</div>
+            <div style="font-size:0.78rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;">
+              <div>• Audit-log всех действий</div>
+              <div>• Глобальная аналитика</div>
+              <div>• Управление тарифами</div>
+            </div>
+          </div>
+          <div class="card au d3" style="padding:24px;background:white;border:1px solid var(--border);">
+            <div style="font-size:1.6rem;margin-bottom:12px;">🏢</div>
+            <div
+              style="font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">
+              Manager</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">Директор школы</div>
+            <div style="font-size:0.8rem;color:var(--muted);line-height:1.5;margin-bottom:12px;">Управляет своей
+              организацией: курсы, преподаватели, финансы.</div>
+            <div style="font-size:0.78rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;">
+              <div>• Приглашения по email</div>
+              <div>• Статистика выручки</div>
+              <div>• Настройка тарифов</div>
+            </div>
+          </div>
+          <div class="card au d4" style="padding:24px;background:white;border:1px solid var(--border);">
+            <div style="font-size:1.6rem;margin-bottom:12px;">🎓</div>
+            <div
+              style="font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">
+              Teacher</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">Преподаватель</div>
+            <div style="font-size:0.8rem;color:var(--muted);line-height:1.5;margin-bottom:12px;">Создаёт контент,
+              проверяет задания, видит прогресс студентов.</div>
+            <div style="font-size:0.78rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;">
+              <div>• Конструктор курсов</div>
+              <div>• Проверка эссе / заданий</div>
+              <div>• Прогресс каждого ученика</div>
+            </div>
+          </div>
+          <div class="card au d5" style="padding:24px;background:white;border:1px solid var(--border);">
+            <div style="font-size:1.6rem;margin-bottom:12px;">📖</div>
+            <div
+              style="font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">
+              Student</div>
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:8px;">Студент</div>
+            <div style="font-size:0.8rem;color:var(--muted);line-height:1.5;margin-bottom:12px;">Учится, зарабатывает XP
+              и бейджи, получает сертификаты.</div>
+            <div style="font-size:0.78rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;">
+              <div>• Личный дашборд</div>
+              <div>• XP и лидерборд</div>
+              <div>• Верифицированный диплом</div>
+            </div>
+          </div>
+        </div>
+        <div class="au d5"
+          style="margin-top:22px;padding:18px 24px;border:1px solid var(--border);border-radius:14px;background:white;display:flex;align-items:center;gap:14px;">
+          <div
+            style="width:36px;height:36px;border-radius:9px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;">
+            🌐</div>
+          <div><span style="font-weight:700;font-size:0.9rem;">Мультиарендная архитектура: </span><span
+              style="color:var(--muted);font-size:0.85rem;">один студент — несколько организаций. Разные роли в разных
+              школах, одна учётная запись.</span></div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:var(--muted);font-weight:600;letter-spacing:0.08em;">
+        05 / 13</div>
+    </div>
+
+    <!-- ════════════════════════════════════
+  SLIDE 6 · ГЕЙМИФИКАЦИЯ
+════════════════════════════════════ -->
+    <div class="slide" id="s5" style="background:var(--ink);">
+      <div style="display:flex;gap:64px;align-items:center;max-width:1100px;width:100%;" class="two-col">
+        <div style="flex:1;min-width:0;">
+          <div class="pill au"
+            style="border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.05);margin-bottom:24px;">
+            <span class="pill-dot"></span>Геймификация</div>
+          <h2 class="display au d1"
+            style="font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.08;letter-spacing:-0.025em;color:white;margin-bottom:16px;">
+            Студенты хотят<br><span class="italic" style="color:var(--accent);">учиться снова</span>
+          </h2>
+          <p class="au d2"
+            style="color:rgba(255,255,255,0.4);font-size:0.95rem;line-height:1.65;margin-bottom:32px;font-weight:300;max-width:460px;">
+            Система вовлечённости, которая формирует привычку учиться ежедневно — без давления и принуждения.</p>
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="au d3" style="display:flex;gap:14px;align-items:flex-start;">
+              <div
+                style="width:40px;height:40px;border-radius:11px;background:rgba(200,169,126,0.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">
+                ⚡</div>
+              <div>
+                <div style="font-weight:700;color:white;font-size:0.92rem;margin-bottom:3px;">XP за каждое действие
+                </div>
+                <div style="color:rgba(255,255,255,0.38);font-size:0.82rem;line-height:1.5;">Урок, квиз, задание, серия
+                  дней — каждый шаг приносит очки опыта и видимый прогресс</div>
+              </div>
+            </div>
+            <div class="au d4" style="display:flex;gap:14px;align-items:flex-start;">
+              <div
+                style="width:40px;height:40px;border-radius:11px;background:rgba(200,169,126,0.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">
+                🔥</div>
+              <div>
+                <div style="font-weight:700;color:white;font-size:0.92rem;margin-bottom:3px;">Streak Days — серия дней
+                </div>
+                <div style="color:rgba(255,255,255,0.38);font-size:0.82rem;line-height:1.5;">Серия дней подряд = бонус
+                  XP. Психологический крюк: студент боится её прервать</div>
+              </div>
+            </div>
+            <div class="au d5" style="display:flex;gap:14px;align-items:flex-start;">
+              <div
+                style="width:40px;height:40px;border-radius:11px;background:rgba(200,169,126,0.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">
+                🏅</div>
+              <div>
+                <div style="font-weight:700;color:white;font-size:0.92rem;margin-bottom:3px;">25+ бейджей достижений
+                </div>
+                <div style="color:rgba(255,255,255,0.38);font-size:0.82rem;line-height:1.5;">Первый старт, топ недели,
+                  мастер курса, 30-дневная серия, завершитель трека...</div>
+              </div>
+            </div>
+            <div class="au d6" style="display:flex;gap:14px;align-items:flex-start;">
+              <div
+                style="width:40px;height:40px;border-radius:11px;background:rgba(200,169,126,0.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">
+                🏆</div>
+              <div>
+                <div style="font-weight:700;color:white;font-size:0.92rem;margin-bottom:3px;">Лидерборд и социальная
+                  конкуренция</div>
+                <div style="color:rgba(255,255,255,0.38);font-size:0.82rem;line-height:1.5;">Рейтинг недели внутри
+                  организации. Студенты соревнуются — конверсия в прохождение растёт</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Leaderboard mock -->
+        <div class="au d3" style="flex:0 0 320px;" class="hide-sm">
+          <div
+            style="border:1px solid rgba(255,255,255,0.1);border-radius:22px;padding:24px;background:rgba(255,255,255,0.03);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+              <div style="font-weight:700;color:white;font-size:0.92rem;">🏆 Лидерборд недели</div>
+              <div
+                style="font-size:0.7rem;color:rgba(255,255,255,0.3);border:1px solid rgba(255,255,255,0.1);padding:2px 9px;border-radius:100px;">
+                Live</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0;">
+              <div
+                style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+                <span style="width:22px;text-align:center;font-size:0.95rem;">🥇</span>
+                <div
+                  style="width:30px;height:30px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:700;color:white;flex-shrink:0;">
+                  АК</div>
+                <div style="flex:1;">
+                  <div style="font-size:0.84rem;font-weight:600;color:white;">Алишер Каримов</div>
+                  <div style="font-size:0.68rem;color:rgba(255,255,255,0.3);">🔥 21 день серии</div>
+                </div>
+                <div style="font-size:0.84rem;font-weight:700;color:var(--accent);font-family:monospace;">4 200</div>
+              </div>
+              <div
+                style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+                <span style="width:22px;text-align:center;font-size:0.95rem;">🥈</span>
+                <div
+                  style="width:30px;height:30px;border-radius:50%;background:#6366f1;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:700;color:white;flex-shrink:0;">
+                  МЮ</div>
+                <div style="flex:1;">
+                  <div style="font-size:0.84rem;font-weight:600;color:white;">Малика Юсупова</div>
+                  <div style="font-size:0.68rem;color:rgba(255,255,255,0.3);">🔥 14 дней серии</div>
+                </div>
+                <div style="font-size:0.84rem;font-weight:700;color:rgba(255,255,255,0.5);font-family:monospace;">3 850
+                </div>
+              </div>
+              <div
+                style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+                <span style="width:22px;text-align:center;font-size:0.95rem;">🥉</span>
+                <div
+                  style="width:30px;height:30px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:700;color:white;flex-shrink:0;">
+                  ДР</div>
+                <div style="flex:1;">
+                  <div style="font-size:0.84rem;font-weight:600;color:white;">Дониёр Рашидов</div>
+                  <div style="font-size:0.68rem;color:rgba(255,255,255,0.3);">🔥 7 дней серии</div>
+                </div>
+                <div style="font-size:0.84rem;font-weight:700;color:rgba(255,255,255,0.5);font-family:monospace;">3 100
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:11px 0;opacity:0.45;"><span
+                  style="width:22px;text-align:center;font-size:0.78rem;color:rgba(255,255,255,0.4);">4</span>
+                <div
+                  style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:0.68rem;color:rgba(255,255,255,0.5);flex-shrink:0;">
+                  ВЫ</div>
+                <div style="flex:1;">
+                  <div style="font-size:0.84rem;font-weight:600;color:rgba(255,255,255,0.55);">Вы</div>
+                  <div style="font-size:0.68rem;color:rgba(255,255,255,0.25);">🔥 14 дней подряд</div>
+                </div>
+                <div style="font-size:0.84rem;font-weight:700;color:rgba(255,255,255,0.35);font-family:monospace;">2 840
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.07);">
+              <div
+                style="font-size:0.68rem;color:rgba(255,255,255,0.3);margin-bottom:8px;letter-spacing:0.06em;text-transform:uppercase;">
+                Ваши бейджи</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;"><span
+                  style="padding:3px 9px;border-radius:100px;background:rgba(200,169,126,0.15);color:var(--accent);font-size:0.72rem;font-weight:600;">🚀
+                  Первый старт</span><span
+                  style="padding:3px 9px;border-radius:100px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.45);font-size:0.72rem;font-weight:600;">🔥
+                  2 недели</span><span
+                  style="padding:3px 9px;border-radius:100px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.45);font-size:0.72rem;font-weight:600;">📚
+                  Курс #1</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:rgba(255,255,255,0.2);font-weight:600;letter-spacing:0.08em;">
+        06 / 13</div>
+    </div>
+
+
+    <!-- ════════════════════════════════════
+  SLIDE 7 · АНАЛИТИКА
+════════════════════════════════════ -->
+    <div class="slide" id="s6" style="background:var(--paper);">
+      <div style="max-width:1100px;width:100%;">
+        <div class="pill au"
+          style="border:1px solid var(--border);color:var(--muted);background:transparent;margin-bottom:24px;"><span
+            class="pill-dot"></span>Аналитика</div>
+        <h2 class="display au d1"
+          style="font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.08;letter-spacing:-0.025em;margin-bottom:14px;">
+          Видите всё. <span class="italic" style="color:var(--accent);">Управляете умно.</span>
+        </h2>
+        <p class="au d2" style="color:var(--muted);margin-bottom:32px;font-weight:300;font-size:0.95rem;">Данные в
+          реальном времени — для менеджеров, преподавателей и владельцев.</p>
+        <div style="display:flex;gap:20px;align-items:flex-start;" class="two-col">
+          <!-- Dashboard mock -->
+          <div class="au d3"
+            style="flex:1;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:white;box-shadow:0 8px 32px rgba(0,0,0,0.06);">
+            <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;gap:24px;">
+              <div style="text-align:center;">
+                <div style="font-size:1.4rem;font-weight:800;font-family:'DM Serif Display',serif;">248</div>
+                <div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">
+                  Студентов</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:1.4rem;font-weight:800;font-family:'DM Serif Display',serif;color:#22c55e;">73%
+                </div>
+                <div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">Ср.
+                  прогресс</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:1.4rem;font-weight:800;font-family:'DM Serif Display',serif;">12.4M</div>
+                <div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">UZS
+                  выручка</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:1.4rem;font-weight:800;font-family:'DM Serif Display',serif;color:var(--accent);">
+                  4.8★</div>
+                <div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">
+                  Рейтинг</div>
+              </div>
+            </div>
+            <div style="padding:16px 20px;">
+              <div
+                style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">
+                Топ курсов</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="font-size:0.82rem;font-weight:600;min-width:120px;">Python Basics</div>
+                  <div style="flex:1;height:6px;background:var(--warm);border-radius:3px;">
+                    <div style="height:6px;background:var(--ink);width:89%;border-radius:3px;"></div>
+                  </div>
+                  <div style="font-size:0.78rem;font-weight:600;min-width:36px;text-align:right;">89%</div>
+                  <div
+                    style="font-size:0.75rem;color:var(--muted);min-width:70px;text-align:right;font-family:monospace;">
+                    4.2M UZS</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="font-size:0.82rem;font-weight:600;min-width:120px;">Web Dev Pro</div>
+                  <div style="flex:1;height:6px;background:var(--warm);border-radius:3px;">
+                    <div style="height:6px;background:var(--ink);width:67%;border-radius:3px;"></div>
+                  </div>
+                  <div style="font-size:0.78rem;font-weight:600;min-width:36px;text-align:right;">67%</div>
+                  <div
+                    style="font-size:0.75rem;color:var(--muted);min-width:70px;text-align:right;font-family:monospace;">
+                    5.1M UZS</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="font-size:0.82rem;font-weight:600;min-width:120px;">Design Basics</div>
+                  <div style="flex:1;height:6px;background:var(--warm);border-radius:3px;">
+                    <div style="height:6px;background:var(--accent);width:45%;border-radius:3px;"></div>
+                  </div>
+                  <div style="font-size:0.78rem;font-weight:600;min-width:36px;text-align:right;">45%</div>
+                  <div
+                    style="font-size:0.75rem;color:var(--muted);min-width:70px;text-align:right;font-family:monospace;">
+                    3.1M UZS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Features -->
+          <div class="au d4" style="flex:0 0 320px;display:flex;flex-direction:column;gap:12px;">
+            <div
+              style="padding:18px 20px;background:white;border:1px solid var(--border);border-radius:14px;display:flex;gap:12px;">
+              <div
+                style="width:32px;height:32px;border-radius:8px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem;">
+                👁</div>
+              <div>
+                <div style="font-weight:600;font-size:0.88rem;margin-bottom:3px;">Прогресс по каждому уроку</div>
+                <div style="color:var(--muted);font-size:0.78rem;line-height:1.4;">Видите где студент застрял — помогите
+                  вовремя</div>
+              </div>
+            </div>
+            <div
+              style="padding:18px 20px;background:white;border:1px solid var(--border);border-radius:14px;display:flex;gap:12px;">
+              <div
+                style="width:32px;height:32px;border-radius:8px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem;">
+                📋</div>
+              <div>
+                <div style="font-weight:600;font-size:0.88rem;margin-bottom:3px;">Audit-log всех действий</div>
+                <div style="color:var(--muted);font-size:0.78rem;line-height:1.4;">История событий в организации с
+                  точностью до секунды</div>
+              </div>
+            </div>
+            <div
+              style="padding:18px 20px;background:white;border:1px solid var(--border);border-radius:14px;display:flex;gap:12px;">
+              <div
+                style="width:32px;height:32px;border-radius:8px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem;">
+                💰</div>
+              <div>
+                <div style="font-weight:600;font-size:0.88rem;margin-bottom:3px;">Финансовые отчёты</div>
+                <div style="color:var(--muted);font-size:0.78rem;line-height:1.4;">Статус каждой транзакции, выручка по
+                  курсам и периодам</div>
+              </div>
+            </div>
+            <div
+              style="padding:18px 20px;background:white;border:1px solid var(--border);border-radius:14px;display:flex;gap:12px;">
+              <div
+                style="width:32px;height:32px;border-radius:8px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem;">
+                ⭐</div>
+              <div>
+                <div style="font-weight:600;font-size:0.88rem;margin-bottom:3px;">Рейтинги курсов 1–5★</div>
+                <div style="color:var(--muted);font-size:0.78rem;line-height:1.4;">Студенты оценивают курсы — вы
+                  улучшаете контент</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:var(--muted);font-weight:600;letter-spacing:0.08em;">
+        07 / 13</div>
+    </div>
+
+    <!-- ════════════════════════════════════
+  SLIDE · ЗАЩИТА КОНТЕНТА
+════════════════════════════════════ -->
+    <div class="slide" id="s_security" style="background:#0a0a0a;overflow:hidden;">
+      <div
+        style="position:absolute;top:-200px;left:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(239,68,68,0.07) 0%,transparent 70%);pointer-events:none;">
+      </div>
+      <div style="max-width:1100px;width:100%;position:relative;z-index:1;">
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div class="pill au"
+              style="border:1px solid rgba(239,68,68,0.35);color:#f87171;background:rgba(239,68,68,0.08);margin-bottom:12px;">
+              <span
+                style="width:5px;height:5px;border-radius:50%;background:#f87171;flex-shrink:0;display:inline-block;margin-right:7px;"></span>Защита
+              контента · Ответ на угрозу</div>
+            <h2 class="display au d1"
+              style="font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.05;letter-spacing:-0.025em;color:white;margin:0;">
+              7 уровней защиты.<br><span class="italic" style="color:#f87171;">Слить — невозможно.</span>
+            </h2>
+          </div>
+          <div class="au d2"
+            style="padding:14px 20px;border:1px solid rgba(239,68,68,0.25);border-radius:16px;background:rgba(239,68,68,0.06);text-align:center;flex-shrink:0;">
+            <div
+              style="font-size:0.62rem;color:rgba(239,68,68,0.7);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;">
+              заблокировано сегодня</div>
+            <div style="font-size:1.9rem;font-weight:900;color:#f87171;font-family:monospace;">14</div>
+            <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);margin-top:2px;">попыток несанкц. доступа</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;">
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="au d2"
+              style="display:flex;gap:11px;align-items:center;padding:10px 13px;border-radius:11px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);">
+              <div
+                style="width:26px;height:26px;border-radius:7px;background:rgba(74,222,128,0.15);display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;">
+                🔒</div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:2px;"><span
+                    style="font-weight:700;color:white;font-size:0.8rem;">RBAC — только оплативший видит
+                    контент</span><span
+                    style="font-size:0.58rem;background:rgba(74,222,128,0.15);color:#4ade80;padding:1px 6px;border-radius:100px;font-weight:700;flex-shrink:0;">✓
+                    есть</span></div>
+                <div style="color:rgba(255,255,255,0.3);font-size:0.7rem;">public / org / private · мгновенный <span
+                    style="font-family:monospace;">is_active=false</span></div>
+              </div>
+            </div>
+            <div class="au d2"
+              style="display:flex;gap:11px;align-items:center;padding:10px 13px;border-radius:11px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);">
+              <div
+                style="width:26px;height:26px;border-radius:7px;background:rgba(74,222,128,0.15);display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;">
+                📋</div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:2px;"><span
+                    style="font-weight:700;color:white;font-size:0.8rem;">Audit-лог: IP + браузер + сессия</span><span
+                    style="font-size:0.58rem;background:rgba(74,222,128,0.15);color:#4ade80;padding:1px 6px;border-radius:100px;font-weight:700;flex-shrink:0;">✓
+                    есть</span></div>
+                <div style="color:rgba(255,255,255,0.3);font-size:0.7rem;">Каждое открытие логируется с
+                  severity-оценкой. Виновный — за минуту.</div>
+              </div>
+            </div>
+            <div class="au d3"
+              style="display:flex;gap:11px;align-items:center;padding:10px 13px;border-radius:11px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);">
+              <div
+                style="width:26px;height:26px;border-radius:7px;background:rgba(74,222,128,0.15);display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;">
+                ⏱</div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:2px;"><span
+                    style="font-weight:700;color:white;font-size:0.8rem;">Drip-контент — нельзя скачать всё
+                    разом</span><span
+                    style="font-size:0.58rem;background:rgba(74,222,128,0.15);color:#4ade80;padding:1px 6px;border-radius:100px;font-weight:700;flex-shrink:0;">✓
+                    есть</span></div>
+                <div style="color:rgba(255,255,255,0.3);font-size:0.7rem;">Уроки по расписанию. Скачать курс целиком —
+                  физически невозможно.</div>
+              </div>
+            </div>
+            <div class="au d3"
+              style="display:flex;gap:11px;align-items:center;padding:10px 13px;border-radius:11px;border:1px solid rgba(200,169,126,0.18);background:rgba(200,169,126,0.04);">
+              <div
+                style="width:26px;height:26px;border-radius:7px;background:rgba(200,169,126,0.15);display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;">
+                🔗</div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:2px;"><span
+                    style="font-weight:700;color:white;font-size:0.8rem;">Signed URL — ссылка живёт 5 минут</span><span
+                    style="font-size:0.58rem;background:rgba(200,169,126,0.15);color:var(--accent);padding:1px 6px;border-radius:100px;font-weight:700;flex-shrink:0;">→
+                    роадмап</span></div>
+                <div style="color:rgba(255,255,255,0.3);font-size:0.7rem;">Каждый запрос видео подписан токеном TTL.
+                  Поделился ссылкой — она мертва.</div>
+              </div>
+            </div>
+            <div class="au d4"
+              style="display:flex;gap:11px;align-items:center;padding:10px 13px;border-radius:11px;border:1px solid rgba(200,169,126,0.18);background:rgba(200,169,126,0.04);">
+              <div
+                style="width:26px;height:26px;border-radius:7px;background:rgba(200,169,126,0.15);display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;">
+                🖥</div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:2px;"><span
+                    style="font-weight:700;color:white;font-size:0.8rem;">Device fingerprint — логин не
+                    передашь</span><span
+                    style="font-size:0.58rem;background:rgba(200,169,126,0.15);color:var(--accent);padding:1px 6px;border-radius:100px;font-weight:700;flex-shrink:0;">→
+                    роадмап</span></div>
+                <div style="color:rgba(255,255,255,0.3);font-size:0.7rem;">Canvas + GPU отпечаток. Шаринг аккаунта виден
+                  сразу.</div>
+              </div>
+            </div>
+            <div class="au d4"
+              style="display:flex;gap:11px;align-items:center;padding:10px 13px;border-radius:11px;border:1px solid rgba(200,169,126,0.18);background:rgba(200,169,126,0.04);">
+              <div
+                style="width:26px;height:26px;border-radius:7px;background:rgba(200,169,126,0.15);display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;">
+                💧</div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:2px;"><span
+                    style="font-weight:700;color:white;font-size:0.8rem;">Forensic watermark — каждое видео
+                    уникально</span><span
+                    style="font-size:0.58rem;background:rgba(200,169,126,0.15);color:var(--accent);padding:1px 6px;border-radius:100px;font-weight:700;flex-shrink:0;">→
+                    роадмап</span></div>
+                <div style="color:rgba(255,255,255,0.3);font-size:0.7rem;">Невидимый ID в пикселях. Слитое видео → сразу
+                  ясно чья копия. Как Netflix.</div>
+              </div>
+            </div>
+            <div class="au d5"
+              style="display:flex;gap:11px;align-items:center;padding:10px 13px;border-radius:11px;border:1px solid rgba(200,169,126,0.18);background:rgba(200,169,126,0.04);">
+              <div
+                style="width:26px;height:26px;border-radius:7px;background:rgba(200,169,126,0.15);display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;">
+                🎣</div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:2px;"><span
+                    style="font-weight:700;color:white;font-size:0.8rem;">Honeypot-уроки — ловушки для
+                    пиратов</span><span
+                    style="font-size:0.58rem;background:rgba(200,169,126,0.15);color:var(--accent);padding:1px 6px;border-radius:100px;font-weight:700;flex-shrink:0;">→
+                    роадмап</span></div>
+                <div style="color:rgba(255,255,255,0.3);font-size:0.7rem;">Скрытые приманки. Всплыли в Telegram —
+                  источник утечки определён мгновенно.</div>
+              </div>
+            </div>
+          </div>
+          <!-- RIGHT: audit log -->
+          <div class="au d3"
+            style="border:1px solid rgba(239,68,68,0.18);border-radius:16px;padding:16px;background:rgba(239,68,68,0.03);font-size:0.72rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div style="font-weight:700;color:white;font-size:0.82rem;">🔴 Live Audit — инцидент</div>
+              <div
+                style="font-size:0.6rem;color:#f87171;border:1px solid rgba(239,68,68,0.3);padding:2px 8px;border-radius:100px;font-weight:700;">
+                severity: HIGH</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div
+                style="padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
+                <div style="display:flex;justify-content:space-between;"><span
+                    style="color:rgba(255,255,255,0.45);">lesson.view</span><span
+                    style="color:rgba(255,255,255,0.2);">09:14:02</span></div>
+                <div style="color:rgba(255,255,255,0.28);margin-top:1px;">Алишер К. · Урок 3 · 95.130.11.x · Chrome/Win
+                </div>
+              </div>
+              <div
+                style="padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
+                <div style="display:flex;justify-content:space-between;"><span
+                    style="color:rgba(255,255,255,0.45);">lesson.view</span><span
+                    style="color:rgba(255,255,255,0.2);">09:14:47</span></div>
+                <div style="color:rgba(255,255,255,0.28);margin-top:1px;">Алишер К. · Урок 4 · 95.130.11.x · Chrome/Win
+                </div>
+              </div>
+              <div
+                style="padding:7px 10px;border-radius:8px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);">
+                <div style="display:flex;justify-content:space-between;"><span style="color:#f87171;font-weight:700;">⚠
+                    lesson.view ×47 за 90 сек</span><span style="color:#f87171;">09:15:32</span></div>
+                <div style="color:rgba(239,68,68,0.6);margin-top:1px;">3 разных IP · device mismatch · bulk-dump</div>
+              </div>
+              <div
+                style="padding:7px 10px;border-radius:8px;background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.2);">
+                <div style="display:flex;justify-content:space-between;"><span
+                    style="color:rgba(255,165,0,0.8);font-weight:700;">🔶 honeypot.triggered</span><span
+                    style="color:rgba(255,165,0,0.5);">09:15:34</span></div>
+                <div style="color:rgba(255,165,0,0.5);margin-top:1px;">Скрытый урок-ловушка открыт · источник
+                  подтверждён</div>
+              </div>
+              <div
+                style="padding:7px 10px;border-radius:8px;background:rgba(239,68,68,0.18);border:1px solid rgba(239,68,68,0.45);">
+                <div style="display:flex;justify-content:space-between;"><span style="color:#fca5a5;font-weight:700;">🔴
+                    enrollment.revoked</span><span style="color:#f87171;">09:15:36</span></div>
+                <div style="color:rgba(239,68,68,0.7);margin-top:1px;">manager → user:1042 заблокирован · 12 курсов
+                  закрыты</div>
+              </div>
+            </div>
+            <div
+              style="margin-top:10px;padding:9px 11px;border-radius:9px;background:rgba(74,222,128,0.06);border:1px solid rgba(74,222,128,0.15);">
+              <div style="font-size:0.67rem;color:#4ade80;font-weight:700;margin-bottom:2px;">✓ Инцидент закрыт за 114
+                секунд</div>
+              <div style="font-size:0.63rem;color:rgba(255,255,255,0.28);">Без Yuppictr: узнали бы через неделю — если
+                вообще узнали</div>
+            </div>
+            <div
+              style="margin-top:6px;padding:7px 11px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);">
+              <div style="font-size:0.63rem;color:rgba(255,255,255,0.25);">Forensic watermark: копия видео найдена в
+                Telegram → по вотермарку определён нарушитель → доказательная база для иска</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:28px;font-size:0.75rem;color:rgba(255,255,255,0.15);font-weight:600;letter-spacing:0.08em;">
+        — / 15</div>
+    </div>
+
+
+    <!-- ════════════════════════════════════
+  SLIDE · УНИВЕРСИТЕТЫ
+════════════════════════════════════ -->
+    <div class="slide" id="s7" style="background:var(--ink);">
+      <div style="display:flex;gap:64px;align-items:center;max-width:1100px;width:100%;" class="two-col">
+        <div style="flex:1;min-width:0;">
+          <div class="pill au"
+            style="border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.05);margin-bottom:24px;">
+            <span class="pill-dot"></span>Для ВУЗов</div>
+          <h2 class="display au d1"
+            style="font-size:clamp(2rem,4vw,3.6rem);line-height:1.08;letter-spacing:-0.025em;color:white;margin-bottom:16px;">
+            Модуль для<br><span class="italic" style="color:var(--accent);">учебных заведений</span>
+          </h2>
+          <p class="au d2"
+            style="color:rgba(255,255,255,0.4);font-size:0.92rem;line-height:1.65;margin-bottom:28px;font-weight:300;">
+            Глубокая интеграция с учебными программами — не просто инструмент, а цифровой кампус.</p>
+          <div style="display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,0.1);">
+            <div class="feat-row au d3" style="border-color:rgba(255,255,255,0.08);">
+              <div class="check check-w"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white"
+                  stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg></div>
+              <div>
+                <div style="font-weight:600;font-size:0.88rem;color:white;">Университет → Факультет → Специальность →
+                  Студент</div>
+                <div style="color:rgba(255,255,255,0.35);font-size:0.8rem;margin-top:2px;">Полная иерархия в несколько
+                  кликов</div>
+              </div>
+            </div>
+            <div class="feat-row au d4" style="border-color:rgba(255,255,255,0.08);">
+              <div class="check check-w"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white"
+                  stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg></div>
+              <div>
+                <div style="font-weight:600;font-size:0.88rem;color:white;">Верификация студенческих билетов</div>
+                <div style="color:rgba(255,255,255,0.35);font-size:0.8rem;margin-top:2px;">Статус is_student_verified
+                  открывает особые права доступа</div>
+              </div>
+            </div>
+            <div class="feat-row au d5" style="border-color:rgba(255,255,255,0.08);">
+              <div class="check check-w"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white"
+                  stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg></div>
+              <div>
+                <div style="font-weight:600;font-size:0.88rem;color:white;">Автоматический бесплатный доступ к курсам
+                  специальности</div>
+                <div style="color:rgba(255,255,255,0.35);font-size:0.8rem;margin-top:2px;">Верифицированный студент
+                  сразу видит нужные курсы</div>
+              </div>
+            </div>
+            <div class="feat-row au d6" style="border-color:rgba(255,255,255,0.08);">
+              <div class="check check-w"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white"
+                  stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg></div>
+              <div>
+                <div style="font-weight:600;font-size:0.88rem;color:white;">Расписание прямо на дашборде</div>
+                <div style="color:rgba(255,255,255,0.35);font-size:0.8rem;margin-top:2px;">Timetable интегрирован в
+                  платформу — студент не уходит из системы</div>
+              </div>
+            </div>
+            <div class="feat-row au d6" style="border-color:rgba(255,255,255,0.08);">
+              <div class="check check-w"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white"
+                  stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg></div>
+              <div>
+                <div style="font-weight:600;font-size:0.88rem;color:white;">Онбординг при регистрации</div>
+                <div style="color:rgba(255,255,255,0.35);font-size:0.8rem;margin-top:2px;">Выбор вуза, факультета,
+                  специальности — за 60 секунд</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Tree mock -->
+        <div class="au d3" style="flex:0 0 320px;" class="hide-sm">
+          <div
+            style="border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:24px;background:rgba(255,255,255,0.03);font-size:0.8rem;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;"><span
+                style="font-size:1.1rem;">🏛</span><span
+                style="font-weight:700;color:white;font-size:0.88rem;">ТашГТУ</span></div>
+            <div style="padding-left:16px;border-left:2px solid rgba(255,255,255,0.12);">
+              <div style="margin-bottom:12px;">
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;"><span>📂</span><span
+                    style="font-weight:600;color:rgba(255,255,255,0.8);">Информатика</span></div>
+                <div style="padding-left:16px;border-left:2px solid rgba(255,255,255,0.08);">
+                  <div style="margin-bottom:8px;">
+                    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;"><span>🎯</span><span
+                        style="font-weight:600;color:rgba(255,255,255,0.7);">Программная инженерия</span></div>
+                    <div
+                      style="padding-left:14px;border-left:2px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:4px;">
+                      <div style="display:flex;align-items:center;gap:6px;"><span>📘</span><span
+                          style="color:rgba(255,255,255,0.6);">Python Basics</span><span
+                          style="font-size:0.62rem;color:#22c55e;border:1px solid #22c55e;padding:1px 5px;border-radius:3px;">free</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:6px;"><span>📘</span><span
+                          style="color:rgba(255,255,255,0.6);">Flask & API</span><span
+                          style="font-size:0.62rem;color:#22c55e;border:1px solid #22c55e;padding:1px 5px;border-radius:3px;">free</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:6px;"><span>📘</span><span
+                          style="color:rgba(255,255,255,0.6);">Web Frontend</span><span
+                          style="font-size:0.62rem;color:#22c55e;border:1px solid #22c55e;padding:1px 5px;border-radius:3px;">free</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;"><span>🎯</span><span
+                      style="color:rgba(255,255,255,0.5);">Кибербезопасность</span></div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;"><span>📂</span><span
+                  style="color:rgba(255,255,255,0.5);">Экономический ф-т</span></div>
+            </div>
+            <div
+              style="margin-top:16px;padding:10px 14px;border-radius:10px;background:rgba(200,169,126,0.1);border:1px solid rgba(200,169,126,0.2);">
+              <div style="font-size:0.72rem;color:var(--accent);font-weight:600;">✓ Студент верифицирован</div>
+              <div style="font-size:0.68rem;color:rgba(255,255,255,0.35);margin-top:3px;">3 курса доступны бесплатно
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:rgba(255,255,255,0.2);font-weight:600;letter-spacing:0.08em;">
+        08 / 13</div>
+    </div>
+
+
+    <!-- ════════════════════════════════════
+  SLIDE 9 · ОПЛАТА
+════════════════════════════════════ -->
+    <div class="slide" id="s8" style="background:var(--paper);">
+      <div style="display:flex;gap:64px;align-items:center;max-width:1100px;width:100%;" class="two-col">
+        <div style="flex:1;min-width:0;">
+          <div class="pill au"
+            style="border:1px solid var(--border);color:var(--muted);background:transparent;margin-bottom:24px;"><span
+              class="pill-dot"></span>Монетизация</div>
+          <h2 class="display au d1"
+            style="font-size:clamp(2rem,4vw,3.6rem);line-height:1.08;letter-spacing:-0.025em;margin-bottom:16px;">
+            Монетизируйте<br><span class="italic" style="color:var(--accent);">знания — сразу</span>
+          </h2>
+          <p class="au d2"
+            style="color:var(--muted);font-size:0.95rem;line-height:1.65;margin-bottom:28px;font-weight:300;">Приём
+            оплат через Payme — ведущую платёжную систему Узбекистана. Прямо в платформе.</p>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card au d3"
+              style="padding:18px 22px;background:white;border:1px solid var(--border);display:flex;gap:14px;align-items:center;">
+              <div
+                style="width:38px;height:38px;border-radius:10px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;">
+                💳</div>
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;margin-bottom:3px;">Разовая оплата курса</div>
+                <div style="color:var(--muted);font-size:0.8rem;">Студент оплачивает через Payme → мгновенный доступ
+                  после оплаты</div>
+              </div>
+            </div>
+            <div class="card au d4"
+              style="padding:18px 22px;background:white;border:1px solid var(--border);display:flex;gap:14px;align-items:center;">
+              <div
+                style="width:38px;height:38px;border-radius:10px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;">
+                📦</div>
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;margin-bottom:3px;">Пакеты / Треки</div>
+                <div style="color:var(--muted);font-size:0.8rem;">Трек из N курсов — дороже поштучно. Скидка за пакет =
+                  выше средний чек</div>
+              </div>
+            </div>
+            <div class="card au d5"
+              style="padding:18px 22px;background:white;border:1px solid var(--border);display:flex;gap:14px;align-items:center;">
+              <div
+                style="width:38px;height:38px;border-radius:10px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;">
+                🏢</div>
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;margin-bottom:3px;">Корпоративный доступ</div>
+                <div style="color:var(--muted);font-size:0.8rem;">Менеджер выдаёт доступ всей группе — организация
+                  платит за подписку</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Transactions mock -->
+        <div class="au d3" style="flex:0 0 320px;" class="hide-sm">
+          <div
+            style="border:1px solid var(--border);border-radius:18px;padding:22px;background:white;box-shadow:0 8px 32px rgba(0,0,0,0.05);">
+            <div style="font-weight:700;font-size:0.85rem;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+              <span>💳</span>Транзакции Payme</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div
+                style="padding:10px 14px;border-radius:10px;background:var(--warm);display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:0.8rem;font-weight:600;">Python Basics</div>
+                  <div style="font-size:0.7rem;color:var(--muted);">Алишер К. · 2 мин назад</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:0.84rem;font-weight:700;font-family:monospace;">250 000 UZS</div>
+                  <div style="font-size:0.68rem;color:#22c55e;font-weight:600;">● completed</div>
+                </div>
+              </div>
+              <div
+                style="padding:10px 14px;border-radius:10px;background:var(--warm);display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:0.8rem;font-weight:600;">Full-Stack Трек</div>
+                  <div style="font-size:0.7rem;color:var(--muted);">Малика Ю. · 15 мин назад</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:0.84rem;font-weight:700;font-family:monospace;">890 000 UZS</div>
+                  <div style="font-size:0.68rem;color:#22c55e;font-weight:600;">● completed</div>
+                </div>
+              </div>
+              <div
+                style="padding:10px 14px;border-radius:10px;background:var(--warm);display:flex;justify-content:space-between;align-items:center;opacity:0.75;">
+                <div>
+                  <div style="font-size:0.8rem;font-weight:600;">Design Course</div>
+                  <div style="font-size:0.7rem;color:var(--muted);">в обработке...</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:0.84rem;font-weight:700;font-family:monospace;">320 000 UZS</div>
+                  <div style="font-size:0.68rem;color:var(--accent);font-weight:600;">● created</div>
+                </div>
+              </div>
+            </div>
+            <div
+              style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:0.78rem;color:var(--muted);">Выручка / месяц</span>
+              <span style="font-size:1.05rem;font-weight:800;font-family:monospace;">12 400 000 UZS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:var(--muted);font-weight:600;letter-spacing:0.08em;">
+        09 / 13</div>
+    </div>
+
+    <!-- ════════════════════════════════════
+  SLIDE 10 · AI И БУДУЩЕЕ ⭐ НОВЫЙ
+════════════════════════════════════ -->
+    <div class="slide" id="s9" style="background:var(--ink);overflow:hidden;">
+      <div
+        style="position:absolute;top:-300px;left:-300px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(200,169,126,0.08) 0%,transparent 70%);pointer-events:none;">
+      </div>
+      <div
+        style="position:absolute;bottom:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,0.08) 0%,transparent 70%);pointer-events:none;">
+      </div>
+      <div style="max-width:1100px;width:100%;position:relative;z-index:1;">
+        <div class="pill au"
+          style="border:1px solid rgba(200,169,126,0.3);color:var(--accent);background:rgba(200,169,126,0.08);margin-bottom:24px;">
+          <span class="pill-dot"></span>Искусственный интеллект · Будущее уже здесь</div>
+        <h2 class="display au d1"
+          style="font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.05;letter-spacing:-0.03em;color:white;margin-bottom:16px;">
+          ИИ трансформирует<br><span class="italic" style="color:var(--accent);">каждую роль на платформе</span>
+        </h2>
+        <p class="au d2"
+          style="color:rgba(255,255,255,0.4);font-size:0.95rem;margin-bottom:36px;font-weight:300;max-width:640px;line-height:1.65;">
+          Yuppictr интегрирует ИИ не ради хайпа — каждая функция решает реальную задачу учителя, менеджера или студента.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+          <!-- Teacher AI -->
+          <div class="au d3"
+            style="padding:24px;border:1px solid rgba(255,255,255,0.1);border-radius:18px;background:rgba(255,255,255,0.04);">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+              <div
+                style="width:36px;height:36px;border-radius:10px;background:rgba(200,169,126,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">
+                🎓</div>
+              <div style="font-weight:700;color:white;font-size:0.92rem;">Для учителей</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">Генерация квизов из текста</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">ИИ создаёт тест из вашего
+                    урока за 10 секунд</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">Авто-проверка эссе</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">ИИ оценивает письменные
+                    задания по критериям</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">Ассистент учебного плана</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">Рекомендует структуру
+                    курса по теме и аудитории</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">Транскрипты видео-лекций</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">Автоматические субтитры и
+                    конспект лекции</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Manager AI -->
+          <div class="au d4"
+            style="padding:24px;border:1px solid rgba(200,169,126,0.2);border-radius:18px;background:rgba(200,169,126,0.06);">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+              <div
+                style="width:36px;height:36px;border-radius:10px;background:rgba(200,169,126,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">
+                🏢</div>
+              <div style="font-weight:700;color:white;font-size:0.92rem;">Для менеджеров</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">Прогноз отсева студентов</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">ИИ предупреждает о
+                    dropout-риске за 2 недели</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">Авто-отчёты для руководства</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">Еженедельный дайджест
+                    прогресса организации</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">Оптимизация расписания</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">ИИ предлагает лучшее время
+                    для live-занятий</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">Прогноз выручки</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">Модель предсказывает
+                    продажи на следующий месяц</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Student AI -->
+          <div class="au d5"
+            style="padding:24px;border:1px solid rgba(255,255,255,0.1);border-radius:18px;background:rgba(255,255,255,0.04);">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+              <div
+                style="width:36px;height:36px;border-radius:10px;background:rgba(200,169,126,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">
+                📖</div>
+              <div style="font-weight:700;color:white;font-size:0.92rem;">Для студентов</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">Персональный путь обучения</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">ИИ адаптирует порядок
+                    уроков под темп студента</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">ИИ-тьютор 24/7</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">Отвечает на вопросы по
+                    теме курса в любое время</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">Адаптивная сложность</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">Квизы и задания
+                    подстраиваются под уровень</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-start;"><span
+                  style="color:var(--accent);font-size:0.88rem;flex-shrink:0;">✦</span>
+                <div>
+                  <div style="font-size:0.82rem;color:white;font-weight:600;">Умные рекомендации курсов</div>
+                  <div style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:2px;">«Следующий шаг» на основе
+                    истории обучения</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="au d6"
+          style="margin-top:22px;padding:14px 22px;border-radius:12px;background:rgba(200,169,126,0.08);border:1px solid rgba(200,169,126,0.2);display:flex;align-items:center;gap:12px;">
+          <span style="font-size:1.2rem;">🚀</span>
+          <span style="font-size:0.84rem;color:rgba(255,255,255,0.55);">ИИ-функции выходят в 2025–2026 году. Платформа
+            уже архитектурно готова к интеграции — подключайтесь сейчас, получайте ИИ первыми.</span>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:rgba(255,255,255,0.2);font-weight:600;letter-spacing:0.08em;">
+        10 / 13</div>
+    </div>
+
+
+    <!-- ════════════════════════════════════
+  SLIDE 11 · КАК ЗАПУСТИТЬ
+════════════════════════════════════ -->
+    <div class="slide" id="s10" style="background:var(--warm);">
+      <div style="max-width:1100px;width:100%;">
+        <div class="pill au"
+          style="border:1px solid var(--border);color:var(--muted);background:transparent;margin-bottom:24px;"><span
+            class="pill-dot"></span>Запуск</div>
+        <h2 class="display au d1"
+          style="font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.08;letter-spacing:-0.025em;margin-bottom:12px;">
+          Запустить школу <span class="italic" style="color:var(--accent);">за 3 шага</span>
+        </h2>
+        <p class="au d2" style="color:var(--muted);font-size:1rem;margin-bottom:48px;font-weight:300;">Среднее время до
+          первого студента: <strong style="color:var(--ink);">47 минут</strong></p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;">
+          <div class="au d2"
+            style="padding:36px;border:1px solid var(--border);border-right:none;border-radius:20px 0 0 20px;background:white;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
+              <div
+                style="width:46px;height:46px;border-radius:50%;background:var(--ink);color:white;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:700;font-size:1rem;flex-shrink:0;">
+                01</div>
+              <div style="height:1px;flex:1;background:var(--border);"></div>
+            </div>
+            <h3 class="display" style="font-size:1.4rem;margin-bottom:10px;">Создайте организацию</h3>
+            <p style="color:var(--muted);font-size:0.85rem;line-height:1.6;font-weight:300;">Выберите тип (School /
+              University), заполните профиль. Занимает 2 минуты.</p>
+            <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;"><span
+                style="padding:3px 10px;background:var(--warm);border-radius:100px;font-size:0.72rem;font-weight:600;color:var(--muted);">School</span><span
+                style="padding:3px 10px;background:var(--warm);border-radius:100px;font-size:0.72rem;font-weight:600;color:var(--muted);">University</span><span
+                style="padding:3px 10px;background:var(--warm);border-radius:100px;font-size:0.72rem;font-weight:600;color:var(--muted);">Corporate</span>
+            </div>
+          </div>
+          <div class="au d3" style="padding:36px;border:1px solid var(--border);background:var(--ink);color:white;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
+              <div
+                style="width:46px;height:46px;border-radius:50%;background:var(--accent);color:white;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:700;font-size:1rem;flex-shrink:0;">
+                02</div>
+              <div style="height:1px;flex:1;background:rgba(255,255,255,0.15);"></div>
+            </div>
+            <h3 class="display" style="font-size:1.4rem;margin-bottom:10px;">Добавьте курсы</h3>
+            <p style="color:rgba(255,255,255,0.45);font-size:0.85rem;line-height:1.6;font-weight:300;">Загрузите видео,
+              тексты, квизы. Настройте треки, drip-расписание и оплату.</p>
+            <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;"><span
+                style="padding:3px 10px;background:rgba(255,255,255,0.1);border-radius:100px;font-size:0.72rem;font-weight:600;color:rgba(255,255,255,0.5);">Видео</span><span
+                style="padding:3px 10px;background:rgba(255,255,255,0.1);border-radius:100px;font-size:0.72rem;font-weight:600;color:rgba(255,255,255,0.5);">Квизы</span><span
+                style="padding:3px 10px;background:rgba(255,255,255,0.1);border-radius:100px;font-size:0.72rem;font-weight:600;color:rgba(255,255,255,0.5);">Задания</span>
+            </div>
+          </div>
+          <div class="au d4"
+            style="padding:36px;border:1px solid var(--border);border-left:none;border-radius:0 20px 20px 0;background:white;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
+              <div
+                style="width:46px;height:46px;border-radius:50%;background:var(--ink);color:white;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:700;font-size:1rem;flex-shrink:0;">
+                03</div>
+              <div style="height:1px;flex:1;background:var(--border);"></div>
+            </div>
+            <h3 class="display" style="font-size:1.4rem;margin-bottom:10px;">Пригласите студентов</h3>
+            <p style="color:var(--muted);font-size:0.85rem;line-height:1.6;font-weight:300;">Отправьте
+              ссылку-приглашение. Студенты регистрируются и сразу начинают учиться.</p>
+            <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;"><span
+                style="padding:3px 10px;background:var(--warm);border-radius:100px;font-size:0.72rem;font-weight:600;color:var(--muted);">Email</span><span
+                style="padding:3px 10px;background:var(--warm);border-radius:100px;font-size:0.72rem;font-weight:600;color:var(--muted);">Ссылка</span><span
+                style="padding:3px 10px;background:var(--warm);border-radius:100px;font-size:0.72rem;font-weight:600;color:var(--muted);">QR-код</span>
+            </div>
+          </div>
+        </div>
+        <!-- Benefits strip -->
+        <div class="au d5"
+          style="margin-top:28px;display:flex;gap:28px;flex-wrap:wrap;padding:18px 24px;background:white;border-radius:14px;border:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:8px;"><span
+              style="color:#22c55e;font-weight:700;">✓</span><span style="font-size:0.84rem;font-weight:500;">Без
+              технических знаний</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span
+              style="color:#22c55e;font-weight:700;">✓</span><span style="font-size:0.84rem;font-weight:500;">Первый
+              курс — бесплатно</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span
+              style="color:#22c55e;font-weight:700;">✓</span><span style="font-size:0.84rem;font-weight:500;">Поддержка
+              на русском и узбекском</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span
+              style="color:#22c55e;font-weight:700;">✓</span><span style="font-size:0.84rem;font-weight:500;">Облачный
+              хостинг — ничего устанавливать</span></div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:var(--muted);font-weight:600;letter-spacing:0.08em;">
+        11 / 13</div>
+    </div>
+
+    <!-- ════════════════════════════════════
+  SLIDE 12 · ТАРИФЫ
+════════════════════════════════════ -->
+    <div class="slide" id="s11" style="background:var(--paper);">
+      <div style="max-width:1100px;width:100%;">
+        <div class="pill au"
+          style="border:1px solid var(--border);color:var(--muted);background:transparent;margin-bottom:24px;"><span
+            class="pill-dot"></span>Тарифы</div>
+        <h2 class="display au d1"
+          style="font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.08;letter-spacing:-0.025em;margin-bottom:36px;">
+          Тарифы для <span class="italic" style="color:var(--accent);">любого масштаба</span>
+        </h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:920px;">
+          <!-- Free -->
+          <div class="card au d2" style="padding:32px;border:1px solid var(--border);background:white;">
+            <div
+              style="font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">
+              FREE</div>
+            <div class="display" style="font-size:2.4rem;letter-spacing:-0.03em;margin-bottom:3px;">Бесплатно</div>
+            <div style="color:var(--muted);font-size:0.82rem;margin-bottom:26px;">навсегда · 0 UZS</div>
+            <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:28px;font-size:0.82rem;">
+              <div style="display:flex;gap:8px;"><span style="color:#22c55e;font-weight:700;">✓</span>До 30 студентов
+              </div>
+              <div style="display:flex;gap:8px;"><span style="color:#22c55e;font-weight:700;">✓</span>До 3 курсов</div>
+              <div style="display:flex;gap:8px;"><span style="color:#22c55e;font-weight:700;">✓</span>Приём оплат Payme
+              </div>
+              <div style="display:flex;gap:8px;color:var(--muted);"><span>—</span>Треки и когорты</div>
+              <div style="display:flex;gap:8px;color:var(--muted);"><span>—</span>Геймификация</div>
+              <div style="display:flex;gap:8px;color:var(--muted);"><span>—</span>Аналитика</div>
+            </div>
+            <a href="#" onclick="goToSlide(12)"
+              style="display:block;text-align:center;padding:11px;border:1px solid var(--border);border-radius:10px;font-weight:700;font-size:0.85rem;color:var(--ink);text-decoration:none;transition:background .2s;"
+              onmouseover="this.style.background='var(--warm)'"
+              onmouseout="this.style.background='transparent'">Связаться →</a>
+          </div>
+          <!-- PRO -->
+          <div class="card au d3"
+            style="padding:32px;border:1px solid var(--ink);background:var(--ink);color:white;transform:translateY(-10px);">
+            <div
+              style="font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">
+              PRO · Рекомендуем</div>
+            <div class="display" style="font-size:2.4rem;letter-spacing:-0.03em;margin-bottom:3px;color:white;">
+              Связаться</div>
+            <div style="color:rgba(255,255,255,0.35);font-size:0.82rem;margin-bottom:26px;">индивидуальная цена</div>
+            <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:28px;font-size:0.82rem;">
+              <div style="display:flex;gap:8px;color:white;"><span
+                  style="color:var(--accent);font-weight:700;">✓</span>До 500 студентов</div>
+              <div style="display:flex;gap:8px;color:white;"><span
+                  style="color:var(--accent);font-weight:700;">✓</span>Неограниченно курсов</div>
+              <div style="display:flex;gap:8px;color:white;"><span
+                  style="color:var(--accent);font-weight:700;">✓</span>Все типы уроков + Live</div>
+              <div style="display:flex;gap:8px;color:white;"><span
+                  style="color:var(--accent);font-weight:700;">✓</span>Треки, когорты, milestones</div>
+              <div style="display:flex;gap:8px;color:white;"><span
+                  style="color:var(--accent);font-weight:700;">✓</span>Полная геймификация</div>
+              <div style="display:flex;gap:8px;color:white;"><span
+                  style="color:var(--accent);font-weight:700;">✓</span>Аналитика и отчёты</div>
+            </div>
+            <a href="#" onclick="goToSlide(12)"
+              style="display:block;text-align:center;padding:11px;background:var(--accent);border-radius:10px;font-weight:700;font-size:0.85rem;color:white;text-decoration:none;transition:opacity .2s;"
+              onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">Связаться →</a>
+          </div>
+          <!-- Enterprise -->
+          <div class="card au d4" style="padding:32px;border:1px solid var(--border);background:white;">
+            <div
+              style="font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">
+              ENTERPRISE</div>
+            <div class="display" style="font-size:2.4rem;letter-spacing:-0.03em;margin-bottom:3px;">Индиви&shy;дуально
+            </div>
+            <div style="color:var(--muted);font-size:0.82rem;margin-bottom:26px;">для крупных организаций</div>
+            <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:28px;font-size:0.82rem;">
+              <div style="display:flex;gap:8px;"><span style="color:#22c55e;font-weight:700;">✓</span>Неограниченно
+                всего</div>
+              <div style="display:flex;gap:8px;"><span style="color:#22c55e;font-weight:700;">✓</span>University-модуль
+              </div>
+              <div style="display:flex;gap:8px;"><span style="color:#22c55e;font-weight:700;">✓</span>ИИ-функции
+                (приоритет)</div>
+              <div style="display:flex;gap:8px;"><span style="color:#22c55e;font-weight:700;">✓</span>API интеграции +
+                White Label</div>
+              <div style="display:flex;gap:8px;"><span style="color:#22c55e;font-weight:700;">✓</span>Выделенная
+                поддержка + SLA</div>
+              <div style="display:flex;gap:8px;"><span style="color:#22c55e;font-weight:700;">✓</span>Индивидуальная
+                настройка</div>
+            </div>
+            <a href="#" onclick="goToSlide(12)"
+              style="display:block;text-align:center;padding:11px;border:1px solid var(--border);border-radius:10px;font-weight:700;font-size:0.85rem;color:var(--ink);text-decoration:none;transition:background .2s;"
+              onmouseover="this.style.background='var(--warm)'"
+              onmouseout="this.style.background='transparent'">Связаться с нами</a>
+          </div>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:var(--muted);font-weight:600;letter-spacing:0.08em;">
+        12 / 13</div>
+    </div>
+
+
+    <!-- ════════════════════════════════════
+  SLIDE 13 · КОНТАКТЫ
+════════════════════════════════════ -->
+    <div class="slide" id="s12" style="background:var(--ink);position:relative;overflow:hidden;">
+      <div
+        style="position:absolute;top:-300px;right:-300px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(200,169,126,0.08) 0%,transparent 70%);pointer-events:none;">
+      </div>
+      <div
+        style="position:absolute;bottom:-200px;left:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,169,126,0.05) 0%,transparent 70%);pointer-events:none;">
+      </div>
+      <div style="max-width:680px;margin:0 auto;text-align:center;width:100%;position:relative;z-index:1;">
+        <div class="pill au"
+          style="border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.04);margin-bottom:36px;">
+          <span class="pill-dot"></span>Yuppictr · 2025</div>
+        <h2 class="display au d1"
+          style="font-size:clamp(3rem,5.5vw,5.2rem);line-height:1.0;letter-spacing:-0.03em;color:white;margin-bottom:24px;">
+          Давайте<br><span class="italic" style="color:var(--accent);">обсудим.</span>
+        </h2>
+        <p class="au d2"
+          style="color:rgba(255,255,255,0.38);font-size:1.05rem;margin-bottom:52px;font-weight:300;line-height:1.7;">
+          Готовы показать платформу вживую.<br>Напишите — ответим быстро.
+        </p>
+        <div class="au d3" style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+          <a href="https://t.me/yuppictr" target="_blank"
+            style="display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:100px;color:white;text-decoration:none;font-weight:600;font-size:0.95rem;transition:all .2s;"
+            onmouseover="this.style.background='rgba(255,255,255,0.1)';this.style.borderColor='rgba(255,255,255,0.25)'"
+            onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(255,255,255,0.12)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.932z" />
+            </svg>
+            Telegram
+          </a>
+          <a href="mailto:hello@yuppictr.uz"
+            style="display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:var(--accent);border:1px solid transparent;border-radius:100px;color:white;text-decoration:none;font-weight:600;font-size:0.95rem;transition:opacity .2s;"
+            onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <polyline points="2,4 12,13 22,4" />
+            </svg>
+            Email
+          </a>
+        </div>
+        <div class="au d4" style="margin-top:64px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.06);">
+          <span style="font-size:0.75rem;color:rgba(255,255,255,0.18);letter-spacing:0.04em;">© 2025 Yuppictr ·
+            Ташкент</span>
+        </div>
+      </div>
+      <div
+        style="position:absolute;right:7vw;bottom:80px;font-size:0.75rem;color:rgba(255,255,255,0.2);font-weight:600;letter-spacing:0.08em;">
+        13 / 13</div>
+    </div>
+
+  </div><!-- end #deck -->
+
+
+  <!-- NAVIGATION UI -->
+  <div id="slide-counter"></div>
+
+  <div id="arrow-prev" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:white;"
+    onclick="navigate(-1)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </div>
+  <div id="arrow-next" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:white;"
+    onclick="navigate(1)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </div>
+
+  <script>
+    const TOTAL = 15;
+    const SLIDE_LABELS = [
+      'Обложка', 'Почему мы', 'Проблема', 'Решение', 'Контент', 'Роли',
+      'Геймификация', 'Аналитика', 'Защита контента', 'Университеты', 'Монетизация',
+      'ИИ и будущее', 'Запуск', 'Тарифы', 'Контакты'
+    ];
+    const DARK_SLIDES = [0, 1, 3, 6, 8, 9, 11, 14];
+    const EASING = 'cubic-bezier(0.77,0,0.175,1)';
+    const DUR = '0.72s';
+
+    let current = 0;
+    let animating = false;
+
+    // ── Pure inline-style slide engine (no CSS class conflicts) ─────────────
+    function setSlide(el, x, animated) {
+      if (animated) {
+        el.style.transition = `transform ${DUR} ${EASING}`;
+      } else {
+        el.style.transition = 'none';
+      }
+      el.style.transform = `translateX(${x}%)`;
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= TOTAL || idx === current || animating) return;
+      animating = true;
+
+      const slides = document.querySelectorAll('.slide');
+      const dir = idx > current ? 1 : -1;
+      const from = current;
+      current = idx;
+
+      // 1. Snap incoming slide to starting position (no animation)
+      setSlide(slides[idx], dir * 100, false);
+      // 2. Force reflow so browser registers the position
+      slides[idx].offsetHeight;
+      // 3. Animate both simultaneously
+      setSlide(slides[from], dir * -100, true);
+      setSlide(slides[idx], 0, true);
+
+      // 4. Replay .au animations on incoming slide
+      slides[idx].querySelectorAll('.au').forEach(el => {
+        el.style.animation = 'none';
+        el.offsetHeight;
+        el.style.animation = '';
+      });
+
+      // 5. Unlock after transition
+      slides[idx].addEventListener('transitionend', () => {
+        animating = false;
+      }, { once: true });
+
+      buildDots();
+      updateTopbar(current);
+    }
+
+    function navigate(dir) {
+      goToSlide(current + dir);
+    }
+
+    // ── Dots ────────────────────────────────────────────────────────────────
+    function buildDots() {
+      const ctr = document.getElementById('slide-counter');
+      ctr.innerHTML = '';
+      for (let i = 0; i < TOTAL; i++) {
+        const d = document.createElement('div');
+        d.className = 'dot' + (i === current ? ' active' : '');
+        d.title = SLIDE_LABELS[i];
+        d.onclick = () => goToSlide(i);
+        ctr.appendChild(d);
+      }
+    }
+
+    // ── Topbar theming ───────────────────────────────────────────────────────
+    function updateTopbar(idx) {
+      const dark = DARK_SLIDES.includes(idx);
+      const logo = document.querySelector('.logo');
+      const label = document.getElementById('slide-label');
+      const prev = document.getElementById('arrow-prev');
+      const next = document.getElementById('arrow-next');
+      if (dark) {
+        logo.style.color = 'white';
+        label.style.color = 'rgba(255,255,255,0.35)';
+        [prev, next].forEach(btn => {
+          btn.style.background = 'rgba(255,255,255,0.08)';
+          btn.style.borderColor = 'rgba(255,255,255,0.12)';
+          btn.style.color = 'white';
+        });
+      } else {
+        logo.style.color = '#0a0a0a';
+        label.style.color = '#9e9a93';
+        [prev, next].forEach(btn => {
+          btn.style.background = 'rgba(10,10,10,0.05)';
+          btn.style.borderColor = 'rgba(10,10,10,0.1)';
+          btn.style.color = '#0a0a0a';
+        });
+      }
+      label.textContent = SLIDE_LABELS[idx];
+      prev.style.opacity = idx === 0 ? '0.3' : '1';
+      next.style.opacity = idx === TOTAL - 1 ? '0.3' : '1';
+    }
+
+    // ── Keyboard ────────────────────────────────────────────────────────────
+    document.addEventListener('keydown', e => {
+      if (['ArrowRight', 'ArrowDown', ' '].includes(e.key)) { e.preventDefault(); navigate(1); }
+      if (['ArrowLeft', 'ArrowUp'].includes(e.key)) { e.preventDefault(); navigate(-1); }
+      if (e.key === 'Home') goToSlide(0);
+      if (e.key === 'End') goToSlide(TOTAL - 1);
+    });
+
+    // ── Touch swipe ──────────────────────────────────────────────────────────
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) navigate(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // ── Init ─────────────────────────────────────────────────────────────────
+    (function init() {
+      const slides = document.querySelectorAll('.slide');
+      slides.forEach((s, i) => setSlide(s, i === 0 ? 0 : 100, false));
+      buildDots();
+      updateTopbar(0);
+    })();
+  </script>
+</body>
+
+</html>
