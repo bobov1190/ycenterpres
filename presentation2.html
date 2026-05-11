@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YuppiCTR — Pitch Deck</title>
 <link rel="preconnect" href="https://fonts.bunny.net">
-<link href="https://fonts.bunny.net/css?family=syne:400,500,600,700,800|dm-sans:300,400,500,600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.383.0/umd/lucide.min.js"></script>
+<link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800|dm-sans:300,400,500,600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
@@ -16,9 +16,27 @@
   --border:#e4e4e7;
   --primary:#18181b;--primary-fg:#fafafa;
   --success:#16a34a;--amber:#d97706;
+  --accent:#18181b;--accent-light:#f4f4f5;--accent-border:#e4e4e7;
+  --accent2:#3f3f46;--accent2-light:#f4f4f5;
   --radius:16px;
 }
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;}
+
+/* ── LANG SWITCH ── */
+.lang-switch{
+  position:fixed;top:20px;right:24px;z-index:300;
+  display:flex;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:10px;padding:4px;gap:2px;
+  box-shadow:0 4px 24px rgba(0,0,0,.07);
+}
+.lang-btn{
+  width:38px;height:28px;border-radius:7px;border:none;
+  background:transparent;font-size:11px;font-weight:700;
+  color:var(--muted-fg);cursor:pointer;letter-spacing:.05em;
+  transition:all .14s;font-family:'DM Sans',sans-serif;
+}
+.lang-btn.active{background:var(--primary);color:#fff;}
+.lang-btn:hover:not(.active){background:var(--muted);}
 
 /* ── DECK ── */
 .deck{width:100vw;height:100vh;position:relative;overflow:hidden;}
@@ -30,6 +48,9 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-
   transition:opacity .38s cubic-bezier(.4,0,.2,1),transform .38s cubic-bezier(.4,0,.2,1);
   transform:translateY(20px);
   background:var(--bg);
+  overflow:hidden;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
 }
 .slide.active{opacity:1;pointer-events:all;transform:translateY(0);}
 .slide.exit{opacity:0;transform:translateY(-20px);}
@@ -74,7 +95,7 @@ nav.deck-nav{
 .slide-label{margin-bottom:10px;}
 
 .slide-title{
-  font-family:'Syne',sans-serif;
+  font-family:'Inter',sans-serif;
   font-size:42px;font-weight:800;
   line-height:1.05;letter-spacing:-.03em;
   color:var(--fg);margin-bottom:10px;
@@ -114,12 +135,15 @@ nav.deck-nav{
 }
 .s1-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;}
 .logo-mark{
-  width:60px;height:60px;background:var(--primary);border-radius:15px;
+  width:64px;height:64px;
+  background:var(--primary);
+  border-radius:18px;
   display:flex;align-items:center;justify-content:center;
-  margin-bottom:24px;box-shadow:0 8px 32px rgba(0,0,0,.16);
+  margin-bottom:24px;
+  box-shadow:0 8px 32px rgba(0,0,0,.15),0 0 0 1px rgba(255,255,255,.06) inset;
 }
 .s1-title{
-  font-family:'Syne',sans-serif;font-size:88px;font-weight:800;
+  font-family:'Inter',sans-serif;font-size:88px;font-weight:800;
   line-height:.93;letter-spacing:-.045em;color:var(--fg);margin-bottom:18px;
 }
 .s1-title em{font-style:normal;color:var(--muted-fg);}
@@ -132,6 +156,7 @@ nav.deck-nav{
   background:var(--primary);color:#fff;
   display:flex;align-items:center;justify-content:center;
   font-size:12px;font-weight:800;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
 }
 .s1-fname{font-size:12px;color:var(--muted-fg);text-align:left;}
 .s1-fname strong{color:var(--fg);display:block;font-weight:700;font-size:13px;}
@@ -139,7 +164,7 @@ nav.deck-nav{
 /* ══════════════ S2: PROBLEM ══════════════ */
 .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:920px;}
 .problem-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:26px;}
-.p-num{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;color:var(--muted2);line-height:1;margin-bottom:14px;letter-spacing:-.03em;}
+.p-num{font-family:'Inter',sans-serif;font-size:44px;font-weight:800;color:var(--accent-border);line-height:1;margin-bottom:14px;letter-spacing:-.03em;}
 .p-title{font-size:14px;font-weight:700;margin-bottom:7px;color:var(--fg);}
 .p-desc{font-size:12px;color:var(--muted-fg);line-height:1.6;}
 
@@ -166,12 +191,12 @@ nav.deck-nav{
 .market-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;max-width:1020px;width:100%;align-items:start;}
 .mstat{padding:15px 0;border-bottom:1px solid var(--border);}
 .mstat:last-child{border-bottom:none;}
-.mstat-val{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:var(--fg);line-height:1;letter-spacing:-.03em;}
+.mstat-val{font-family:'Inter',sans-serif;font-size:34px;font-weight:800;color:var(--fg);line-height:1;letter-spacing:-.03em;}
 .mstat-label{font-size:11px;color:var(--muted-fg);margin-top:3px;}
 .seg-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);}
 .seg-row:last-child{border-bottom:none;}
 .seg-name{font-size:12px;color:var(--muted-fg);}
-.seg-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--fg);letter-spacing:-.02em;}
+.seg-val{font-family:'Inter',sans-serif;font-size:20px;font-weight:800;color:var(--fg);letter-spacing:-.02em;}
 
 /* ══════════════ S6: BIZ MODEL ══════════════ */
 .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:920px;width:100%;}
@@ -185,7 +210,7 @@ nav.deck-nav{
 }
 .price-tier{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px;color:var(--muted-fg);}
 .price-card.featured .price-tier{color:rgba(255,255,255,.45);}
-.price-val{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:2px;}
+.price-val{font-family:'Inter',sans-serif;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:2px;}
 .price-period{font-size:11px;color:var(--muted-fg);margin-bottom:16px;}
 .price-card.featured .price-period{color:rgba(255,255,255,.4);}
 .price-divider{height:1px;background:var(--border);margin:14px 0;}
@@ -193,11 +218,12 @@ nav.deck-nav{
 .price-feature{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted-fg);margin-bottom:8px;}
 .price-card.featured .price-feature{color:rgba(255,255,255,.6);}
 .pf-check{
-  width:13px;height:13px;border-radius:50%;
-  background:var(--muted);border:1px solid var(--border);
+  width:16px;height:16px;border-radius:50%;
+  background:var(--success);border:none;
   display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  color:#fff;
 }
-.price-card.featured .pf-check{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.2);}
+.price-card.featured .pf-check{background:rgba(255,255,255,.25);border:none;}
 
 /* ══════════════ S7: COMPETITION ══════════════ */
 .comp-wrap{width:100%;max-width:920px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);}
@@ -231,7 +257,7 @@ nav.deck-nav{
 .traction-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:26px;}
 .traction-card.featured{border-color:var(--primary);}
 .tract-label{font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:10px;}
-.tract-val{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:var(--fg);line-height:1;letter-spacing:-.03em;margin-bottom:5px;}
+.tract-val{font-family:'Inter',sans-serif;font-size:42px;font-weight:800;color:var(--fg);line-height:1;letter-spacing:-.03em;margin-bottom:5px;}
 .org-item{display:flex;align-items:center;gap:11px;padding:9px 12px;background:var(--muted);border-radius:9px;border:1px solid var(--border);margin-top:9px;}
 .org-icon{width:30px;height:30px;border-radius:7px;background:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .org-name{font-size:12px;font-weight:700;}
@@ -241,30 +267,47 @@ nav.deck-nav{
 /* ══════════════ S10: TEAM ══════════════ */
 .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:820px;width:100%;}
 .team-card{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:28px;position:relative;overflow:hidden;}
-.team-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--primary);}
-.team-avatar{width:52px;height:52px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:16px;}
-.team-name{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:3px;}
+.team-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--primary);}
+.team-avatar{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--primary);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Inter',sans-serif;font-size:20px;font-weight:800;
+  margin-bottom:16px;
+  box-shadow:0 4px 16px rgba(0,0,0,.15);
+  border:3px solid var(--bg2);
+}
+.team-name{font-family:'Inter',sans-serif;font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:3px;}
 .team-role{font-size:12px;font-weight:600;color:var(--muted-fg);margin-bottom:13px;}
 .team-resp{font-size:12px;color:var(--muted-fg);line-height:1.6;}
 
 /* ══════════════ S11: ROADMAP ══════════════ */
-.roadmap-wrap{width:100%;max-width:920px;}
-.roadmap-timeline{position:relative;padding-left:30px;}
-.roadmap-timeline::before{content:'';position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--border);}
-.rm-phase{margin-bottom:24px;position:relative;}
-.rm-phase:last-child{margin-bottom:0;}
-.rm-dot{position:absolute;left:-26px;top:3px;width:11px;height:11px;border-radius:50%;border:2px solid var(--border);background:var(--bg);}
-.rm-dot.done{background:var(--primary);border-color:var(--primary);}
-.rm-phase-period{font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:3px;}
-.rm-phase-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:9px;}
-.rm-items{display:flex;flex-wrap:wrap;gap:6px;}
+.roadmap-wrap{width:100%;max-width:960px;}
+.rm-horizontal{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:8px;}
+.rm-horizontal::before{content:'';position:absolute;top:19px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--primary) 25%,var(--muted2) 25%);z-index:0;}
+.rm-col{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;padding:0 8px;}
+.rm-node{width:40px;height:40px;border-radius:50%;border:2px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;margin-bottom:14px;transition:all .2s;font-size:13px;font-weight:800;}
+.rm-node.done{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2);}
+.rm-node.current{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2);}
+.rm-node.upcoming{background:var(--muted);border-color:var(--muted2);color:var(--muted-fg);}
+.rm-content{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:16px;width:100%;}
+.rm-content.done{border-color:var(--primary);}
+.rm-content.current{border-color:var(--primary);box-shadow:0 4px 20px rgba(0,0,0,.06);}
+.rm-period{font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:4px;}
+.rm-content.current .rm-period{color:var(--primary);}
+.rm-title{font-size:12px;font-weight:700;margin-bottom:10px;color:var(--fg);line-height:1.3;}
+.rm-chips{display:flex;flex-wrap:wrap;gap:4px;}
+@media(max-width:768px){
+  .rm-horizontal{grid-template-columns:1fr 1fr;gap:12px;}
+  .rm-horizontal::before{display:none;}
+}
 
 /* ══════════════ S12: ASK ══════════════ */
 .ask-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:920px;width:100%;}
 .ask-card{border-radius:18px;padding:28px;}
 .ask-card.light{background:var(--bg2);border:1px solid var(--border);}
 .ask-card.dark{background:var(--primary);color:#fff;}
-.ask-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:18px;letter-spacing:-.01em;}
+.ask-title{font-family:'Inter',sans-serif;font-size:18px;font-weight:800;margin-bottom:18px;letter-spacing:-.01em;}
 .ask-card.dark .ask-title{color:#fff;}
 .ask-item{display:flex;align-items:flex-start;gap:11px;margin-bottom:13px;}
 .ask-item:last-child{margin-bottom:0;}
@@ -284,11 +327,12 @@ nav.deck-nav{
   display:inline-flex;align-items:center;gap:8px;
   background:var(--primary);color:#fff;
   border:1px solid var(--primary);border-radius:12px;
-  padding:12px 30px;font-size:13px;font-weight:700;
+  padding:14px 34px;font-size:14px;font-weight:700;
   cursor:pointer;font-family:'DM Sans',sans-serif;
   transition:background .14s,transform .1s;letter-spacing:.01em;
+  box-shadow:0 4px 20px rgba(0,0,0,.18);
 }
-.cta-btn:hover{background:#27272a;transform:translateY(-1px);}
+.cta-btn:hover{background:#27272a;transform:translateY(-2px);}
 
 /* ══════════════ KEYBOARD HINT ══════════════ */
 .kbd-hint{
@@ -302,9 +346,150 @@ kbd{
   background:var(--muted);border:1px solid var(--border);
   border-radius:4px;padding:2px 5px;font-size:9px;font-family:inherit;
 }
+
+/* ══════════════ MOBILE RESPONSIVE ══════════════ */
+@media (max-width:768px){
+  /* Slide scrollable — главный фикс */
+  .slide{
+    padding:56px 18px 100px !important;
+    justify-content:flex-start !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch;
+    align-items:stretch !important;
+  }
+
+  /* Убираем подсказку клавиатуры */
+  .kbd-hint{display:none !important;}
+
+  /* Навигация */
+  nav.deck-nav{bottom:14px;padding:5px 8px;gap:6px;}
+  .slide-counter{font-size:10px;}
+  .dot{width:4px;height:4px;}
+  .dot.active{width:12px;}
+  .lang-switch{top:12px;right:12px;}
+
+  /* Заголовки — !important чтобы перебить инлайн стили */
+  .slide-title{font-size:24px !important;margin-bottom:8px !important;letter-spacing:-.02em !important;}
+  .slide-desc{font-size:13px;margin-bottom:16px;}
+
+  /* ── S1: Обложка ── */
+  .s1-content{align-items:flex-start;text-align:left;}
+  .s1-title{font-size:48px !important;line-height:.95 !important;}
+  .s1-sub{font-size:13px;margin-bottom:16px;}
+  .s1-founders{flex-direction:column;gap:10px;}
+  .s1-badges{justify-content:flex-start;}
+  .logo-mark{width:48px;height:48px;}
+
+  /* ── S2: Проблема ── */
+  .problem-grid{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:10px;
+    width:100%;
+  }
+  .p-num{font-size:28px;}
+
+  /* ── S3: Решение ── */
+  .solution-layout{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:16px;
+    width:100%;
+  }
+
+  /* ── S4: Продукт ── */
+  .features-grid{
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:8px;
+  }
+
+  /* ── S5: Рынок ── */
+  .market-layout{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:16px;
+    width:100%;
+  }
+  .mstat-val{font-size:24px !important;}
+
+  /* ── S6: Модель ── */
+  .pricing-grid{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:10px;
+  }
+  .price-val{font-size:28px !important;}
+  .price-card.featured{order:-1;}
+
+  /* ── S7: Конкуренция ── */
+  .comp-wrap{overflow-x:auto !important;-webkit-overflow-scrolling:touch;}
+  .comp-table{min-width:520px;font-size:11px;}
+  .comp-table th,.comp-table td{padding:8px 10px;}
+
+  /* ── S8: Технология ── */
+  .tech-layout{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:14px;
+    width:100%;
+  }
+
+  /* ── S9: Прогресс ── */
+  .traction-layout{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:10px;
+    width:100%;
+  }
+  .tract-val{font-size:32px !important;}
+
+  /* ── S10: Команда ── */
+  .team-grid{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:12px;
+    width:100%;
+  }
+  .team-name{font-size:20px !important;}
+
+  /* ── S11: Роадмап ── */
+  .roadmap-wrap{width:100%;}
+  .rm-phase-title{font-size:14px !important;}
+
+  /* ── S12: Партнёрство ── */
+  .ask-layout{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:10px;
+    width:100%;
+  }
+
+  /* Карточки — убираем паддинги где слишком много */
+  .problem-card,.price-card,.traction-card,.ask-card,.team-card{
+    padding:16px !important;
+  }
+  .card{padding:16px !important;}
+}
+
+@media (max-width:420px){
+  .slide{padding:50px 14px 96px !important;}
+  .slide-title{font-size:21px !important;}
+  .s1-title{font-size:38px !important;}
+  .features-grid{grid-template-columns:1fr !important;}
+  .s1-founders{gap:8px;}
+}
 </style>
 </head>
 <body>
+
+<!-- ── LANGUAGE SWITCHER ── -->
+<div class="lang-switch">
+  <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')">RU</button>
+  <button class="lang-btn" data-lang="uz" onclick="setLang('uz')">UZ</button>
+</div>
+
 <div class="deck" id="deck">
 <div class="progress" id="progress"></div>
 
@@ -317,19 +502,19 @@ kbd{
       <i data-lucide="orbit" style="width:26px;height:26px;color:#fafafa;"></i>
     </div>
     <h1 class="s1-title">Yuppi<em>CTR</em></h1>
-    <p class="s1-sub">Shopify для онлайн-школ в Центральной Азии — мультитенантная SaaS LMS-платформа нового поколения</p>
+    <p class="s1-sub" data-i18n="s1_sub">Shopify для онлайн-школ в Центральной Азии — мультитенантная SaaS LMS-платформа нового поколения</p>
     <div class="s1-badges">
       <span class="badge"><span class="badge-dot"></span>Pre-launch MVP · 2025</span>
-      <span class="badge dark"><span class="badge-dot"></span>Demo-ready сейчас</span>
+      <span class="badge dark"><span class="badge-dot"></span><span data-i18n="s1_demo">Demo-ready сейчас</span></span>
     </div>
     <div class="s1-founders">
       <div class="s1-founder">
         <div class="s1-avatar">Б</div>
-        <div class="s1-fname"><strong>Баходир</strong>Co-Founder & CTO</div>
+        <div class="s1-fname"><strong>Баходир</strong>Co-Founder &amp; CTO</div>
       </div>
       <div class="s1-founder">
         <div class="s1-avatar">Ш</div>
-        <div class="s1-fname"><strong>Шамсиддин</strong>Co-Founder & QA Lead</div>
+        <div class="s1-fname"><strong>Шамсиддин</strong>Co-Founder &amp; QA Lead</div>
       </div>
     </div>
   </div>
@@ -337,27 +522,27 @@ kbd{
 
 <!-- ════════ SLIDE 2: PROBLEM ════════ -->
 <div class="slide" id="s2">
-  <span class="badge slide-label"><span class="badge-dot"></span>Проблема</span>
-  <h2 class="slide-title">Образовательный рынок ЦА<br>не имеет своей инфраструктуры</h2>
-  <p class="slide-desc">Преподаватели, школы и университеты Центральной Азии работают с инструментами, которые не созданы для них.</p>
+  <span class="badge slide-label"><span class="badge-dot"></span><span data-i18n="s2_badge">Проблема</span></span>
+  <h2 class="slide-title" data-i18n="s2_title">Образовательный рынок ЦА<br>не имеет своей инфраструктуры</h2>
+  <p class="slide-desc" data-i18n="s2_desc">Преподаватели, школы и университеты Центральной Азии работают с инструментами, которые не созданы для них.</p>
   <div class="problem-grid">
     <div class="problem-card">
       <div class="p-num">01</div>
       <div class="icon-box"><i data-lucide="book-open" style="width:17px;height:17px;color:#18181b;"></i></div>
-      <div class="p-title">Нет пути к запуску</div>
-      <div class="p-desc">Независимые преподаватели не могут быстро запустить онлайн-школу. Нужна сложная техническая интеграция — Telegram-боты, кастомные системы, Google Forms.</div>
+      <div class="p-title" data-i18n="s2_p1_title">Нет пути к запуску</div>
+      <div class="p-desc" data-i18n="s2_p1_desc">Независимые преподаватели не могут быстро запустить онлайн-школу. Нужна сложная техническая интеграция — Telegram-боты, кастомные системы, Google Forms.</div>
     </div>
     <div class="problem-card">
       <div class="p-num">02</div>
       <div class="icon-box"><i data-lucide="building-2" style="width:17px;height:17px;color:#18181b;"></i></div>
-      <div class="p-title">Устаревшие LMS</div>
-      <div class="p-desc">Университеты используют Moodle — сложный в настройке, без локальных платежей, без AI, без современного UX. Google Classroom — слишком упрощённый.</div>
+      <div class="p-title" data-i18n="s2_p2_title">Устаревшие LMS</div>
+      <div class="p-desc" data-i18n="s2_p2_desc">Университеты используют Moodle — сложный в настройке, без локальных платежей, без AI, без современного UX. Google Classroom — слишком упрощённый.</div>
     </div>
     <div class="problem-card">
       <div class="p-num">03</div>
       <div class="icon-box"><i data-lucide="globe" style="width:17px;height:17px;color:#18181b;"></i></div>
-      <div class="p-title">Нет локальной экосистемы</div>
-      <div class="p-desc">Teachable, Kajabi — западные продукты. Не принимают PayMe/Uzcard, нет поддержки UZS, нет локализации под ЦА-рынок, нет AI-инструментов.</div>
+      <div class="p-title" data-i18n="s2_p3_title">Нет локальной экосистемы</div>
+      <div class="p-desc" data-i18n="s2_p3_desc">Teachable, Kajabi — западные продукты. Не принимают PayMe/Uzcard, нет поддержки UZS, нет локализации под ЦА-рынок, нет AI-инструментов.</div>
     </div>
   </div>
 </div>
@@ -366,34 +551,34 @@ kbd{
 <div class="slide" id="s3">
   <div class="solution-layout">
     <div>
-      <span class="badge slide-label"><span class="badge-dot"></span>Решение</span>
-      <h2 class="slide-title" style="font-size:36px;">YuppiCTR — запуск<br>онлайн-школы за <span style="color:var(--muted-fg);">часы,<br>не месяцы.</span></h2>
-      <p style="font-size:13px;color:var(--muted-fg);line-height:1.65;margin-bottom:16px;">Мультитенантная SaaS LMS-платформа, адаптированная под реалии Центральной Азии — с локальными платежами, AI-инструментами и гибкой архитектурой для любого типа образовательной организации.</p>
+      <span class="badge slide-label"><span class="badge-dot"></span><span data-i18n="s3_badge">Решение</span></span>
+      <h2 class="slide-title" style="font-size:36px;" data-i18n="s3_title">YuppiCTR — запуск<br>онлайн-школы за <span style="color:var(--muted-fg);">часы,<br>не месяцы.</span></h2>
+      <p style="font-size:13px;color:var(--muted-fg);line-height:1.65;margin-bottom:16px;" data-i18n="s3_desc">Мультитенантная SaaS LMS-платформа, адаптированная под реалии Центральной Азии — с локальными платежами, AI-инструментами и гибкой архитектурой для любого типа образовательной организации.</p>
       <div class="tag-row">
         <span class="chip">PayMe / UZS</span>
         <span class="chip">AI-powered</span>
-        <span class="chip">Мультитенантность</span>
-        <span class="chip">RBAC 6 уровней</span>
-        <span class="chip">Геймификация</span>
-        <span class="chip">Сертификаты</span>
+        <span class="chip" data-i18n="chip_multitenancy">Мультитенантность</span>
+        <span class="chip">RBAC 6 <span data-i18n="chip_levels">уровней</span></span>
+        <span class="chip" data-i18n="chip_gamification">Геймификация</span>
+        <span class="chip" data-i18n="chip_certs">Сертификаты</span>
       </div>
     </div>
     <div class="card" style="padding:28px;">
       <div class="sol-item">
         <div class="sol-bullet"><i data-lucide="user" style="width:13px;height:13px;color:#18181b;"></i></div>
-        <div><div class="sol-title">Для преподавателей</div><div class="sol-desc">Создай курс, загрузи контент, подключи оплату — всё в одном интерфейсе. Без разработчика.</div></div>
+        <div><div class="sol-title" data-i18n="s3_sol1_title">Для преподавателей</div><div class="sol-desc" data-i18n="s3_sol1_desc">Создай курс, загрузи контент, подключи оплату — всё в одном интерфейсе. Без разработчика.</div></div>
       </div>
       <div class="sol-item">
         <div class="sol-bullet"><i data-lucide="layers" style="width:13px;height:13px;color:#18181b;"></i></div>
-        <div><div class="sol-title">Для онлайн-школ</div><div class="sol-desc">Управляй командой, студентами, курсами и финансами в едином пространстве. Масштабируйся без смены платформы.</div></div>
+        <div><div class="sol-title" data-i18n="s3_sol2_title">Для онлайн-школ</div><div class="sol-desc" data-i18n="s3_sol2_desc">Управляй командой, студентами, курсами и финансами в едином пространстве. Масштабируйся без смены платформы.</div></div>
       </div>
       <div class="sol-item">
         <div class="sol-bullet"><i data-lucide="building-2" style="width:13px;height:13px;color:#18181b;"></i></div>
-        <div><div class="sol-title">Для университетов</div><div class="sol-desc">Корпоративный тенант с изолированной средой, интеграцией с внутренними системами и enterprise-поддержкой.</div></div>
+        <div><div class="sol-title" data-i18n="s3_sol3_title">Для университетов</div><div class="sol-desc" data-i18n="s3_sol3_desc">Корпоративный тенант с изолированной средой, интеграцией с внутренними системами и enterprise-поддержкой.</div></div>
       </div>
       <div class="sol-item">
         <div class="sol-bullet"><i data-lucide="zap" style="width:13px;height:13px;color:#18181b;"></i></div>
-        <div><div class="sol-title">AI-инструменты</div><div class="sol-desc">Генерация контента, персонализация обучения и аналитика для каждой роли — от студента до менеджера.</div></div>
+        <div><div class="sol-title" data-i18n="s3_sol4_title">AI-инструменты</div><div class="sol-desc" data-i18n="s3_sol4_desc">Генерация контента, персонализация обучения и аналитика для каждой роли — от студента до менеджера.</div></div>
       </div>
     </div>
   </div>
@@ -401,44 +586,49 @@ kbd{
 
 <!-- ════════ SLIDE 4: PRODUCT ════════ -->
 <div class="slide" id="s4">
-  <span class="badge slide-label"><span class="badge-dot"></span>Продукт</span>
-  <h2 class="slide-title" style="font-size:34px;margin-bottom:20px;">Что уже построено</h2>
+  <span class="badge slide-label"><span class="badge-dot"></span><span data-i18n="s4_badge">Продукт</span></span>
+  <h2 class="slide-title" style="font-size:34px;margin-bottom:20px;" data-i18n="s4_title">Что уже построено</h2>
   <div class="features-grid">
     <div class="feat-card">
       <div class="icon-box"><i data-lucide="graduation-cap" style="width:17px;height:17px;color:#18181b;"></i></div>
       <div class="feat-name">Core LMS</div>
-      <div class="feat-desc">Курсы, модули, уроки — 7 типов контента. Треки с вложенностью, прогресс студентов, дедлайны.</div>
-      <span class="chip green">✓ Готово</span>
+      <div class="feat-desc" data-i18n="s4_f1_desc">Курсы, модули, уроки — 7 типов контента. Треки с вложенностью, прогресс студентов, дедлайны.</div>
+      <span class="chip green" data-i18n="chip_done">✓ Готово</span>
     </div>
     <div class="feat-card">
       <div class="icon-box"><i data-lucide="shield-check" style="width:17px;height:17px;color:#18181b;"></i></div>
-      <div class="feat-name">RBAC 6 уровней</div>
-      <div class="feat-desc">Owner → Admin → Manager → Submanager → Teacher → Student. Гибкое управление правами.</div>
-      <span class="chip green">✓ Готово</span>
+      <div class="feat-name">RBAC 6 <span data-i18n="chip_levels">уровней</span></div>
+      <div class="feat-desc" data-i18n="s4_f2_desc">Owner → Admin → Manager → Submanager → Teacher → Student. Гибкое управление правами.</div>
+      <span class="chip green" data-i18n="chip_done">✓ Готово</span>
     </div>
     <div class="feat-card">
       <div class="icon-box"><i data-lucide="database" style="width:17px;height:17px;color:#18181b;"></i></div>
-      <div class="feat-name">Мультитенантность</div>
-      <div class="feat-desc">Каждая организация — изолированное пространство. Университеты, школы и соло-преподаватели на одной платформе.</div>
-      <span class="chip green">✓ Готово</span>
+      <div class="feat-name" data-i18n="chip_multitenancy">Мультитенантность</div>
+      <div class="feat-desc" data-i18n="s4_f3_desc">Каждая организация — изолированное пространство. Университеты, школы и соло-преподаватели на одной платформе.</div>
+      <span class="chip green" data-i18n="chip_done">✓ Готово</span>
     </div>
     <div class="feat-card">
       <div class="icon-box"><i data-lucide="trophy" style="width:17px;height:17px;color:#18181b;"></i></div>
-      <div class="feat-name">Геймификация</div>
-      <div class="feat-desc">XP-очки, бейджи, лидерборды, сертификаты. Повышает вовлечённость и completion rate студентов.</div>
-      <span class="chip green">✓ Готово</span>
+      <div class="feat-name" data-i18n="chip_gamification">Геймификация</div>
+      <div class="feat-desc" data-i18n="s4_f4_desc">XP-очки, бейджи, лидерборды, сертификаты. Повышает вовлечённость и completion rate студентов.</div>
+      <span class="chip green" data-i18n="chip_done">✓ Готово</span>
     </div>
     <div class="feat-card">
       <div class="icon-box"><i data-lucide="credit-card" style="width:17px;height:17px;color:#18181b;"></i></div>
       <div class="feat-name">PayMe / UZS</div>
-      <div class="feat-desc">Локальная платёжная интеграция. Прямая оплата в UZS без международных комиссий и конвертации.</div>
-      <span class="chip amber">→ В продакшн</span>
+      <div class="feat-desc" data-i18n="s4_f5_desc">Локальная платёжная интеграция. Прямая оплата в UZS без международных комиссий и конвертации.</div>
+      <span class="chip amber" data-i18n="chip_toprod">→ В продакшн</span>
     </div>
     <div class="feat-card">
       <div class="icon-box"><i data-lucide="bot" style="width:17px;height:17px;color:#18181b;"></i></div>
       <div class="feat-name">AI Layer</div>
-      <div class="feat-desc">Multi-provider routing (OpenAI/Gemini/Mistral/Groq). AI-ассистент, генерация контента, аналитика.</div>
-      <span class="chip amber">→ В разработке</span>
+      <div class="feat-desc" data-i18n="s4_f6_desc">Multi-provider routing (OpenAI/Gemini/Mistral/Groq). AI-ассистент, генерация контента, аналитика.</div>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;">
+        <div style="font-size:10px;color:var(--muted-fg);display:flex;align-items:center;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:#d97706;flex-shrink:0;"></span>Student AI — персонализация, ассистент в уроках</div>
+        <div style="font-size:10px;color:var(--muted-fg);display:flex;align-items:center;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:#d97706;flex-shrink:0;"></span>Teacher AI — генерация контента и квизов</div>
+        <div style="font-size:10px;color:var(--muted-fg);display:flex;align-items:center;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:#d97706;flex-shrink:0;"></span>Manager AI — аналитика и рекомендации</div>
+      </div>
+      <span class="chip amber" style="margin-top:8px;" data-i18n="chip_indev">→ В разработке</span>
     </div>
   </div>
 </div>
@@ -447,24 +637,64 @@ kbd{
 <div class="slide" id="s5">
   <div class="market-layout">
     <div>
-      <span class="badge slide-label"><span class="badge-dot"></span>Рынок</span>
-      <h2 class="slide-title" style="font-size:36px;margin-bottom:18px;">Быстрорастущий рынок<br>с нулевой локальной<br>конкуренцией</h2>
+      <span class="badge slide-label"><span class="badge-dot"></span><span data-i18n="s5_badge">Рынок</span></span>
+      <h2 class="slide-title" style="font-size:36px;margin-bottom:18px;" data-i18n="s5_title">Быстрорастущий рынок<br>с нулевой локальной<br>конкуренцией</h2>
       <div>
-        <div class="mstat"><div class="mstat-val">$2.1B</div><div class="mstat-label">TAM — EdTech рынок Центральной Азии к 2027</div></div>
-        <div class="mstat"><div class="mstat-val">$340M</div><div class="mstat-label">SAM — Онлайн-образование Узбекистана</div></div>
-        <div class="mstat"><div class="mstat-val">$18M</div><div class="mstat-label">SOM — Достижимый сегмент (3 года)</div></div>
-        <div class="mstat"><div class="mstat-val">40%+</div><div class="mstat-label">Ежегодный рост онлайн-обучения в регионе</div></div>
+        <div class="mstat"><div class="mstat-val">$2.1B</div><div class="mstat-label" data-i18n="s5_tam">TAM — EdTech рынок Центральной Азии к 2027</div></div>
+        <div class="mstat"><div class="mstat-val">$340M</div><div class="mstat-label" data-i18n="s5_sam">SAM — Онлайн-образование Узбекистана</div></div>
+        <div class="mstat"><div class="mstat-val">$18M</div><div class="mstat-label" data-i18n="s5_som">SOM — Достижимый сегмент (3 года)</div></div>
+        <div class="mstat"><div class="mstat-val">40%+</div><div class="mstat-label" data-i18n="s5_growth">Ежегодный рост онлайн-обучения в регионе</div></div>
       </div>
     </div>
-    <div class="card" style="padding:26px;">
-      <div style="font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:14px;">Целевые сегменты Узбекистана</div>
-      <div class="seg-row"><span class="seg-name">Независимые преподаватели</span><span class="seg-val">50K+</span></div>
-      <div class="seg-row"><span class="seg-name">Онлайн-школы и центры</span><span class="seg-val">3K+</span></div>
-      <div class="seg-row"><span class="seg-name">Университеты и ВУЗы</span><span class="seg-val">200+</span></div>
-      <div class="seg-row"><span class="seg-name">Корпоративное обучение</span><span class="seg-val" style="font-size:14px;color:var(--muted-fg);">Растёт</span></div>
-      <div style="margin-top:18px;padding:13px;background:var(--primary);border-radius:10px;">
-        <div style="font-size:9px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px;">Ключевой факт</div>
-        <div style="font-size:12px;color:rgba(255,255,255,.82);line-height:1.5;">Ни один конкурент не предлагает полный стек — платежи + AI + мультитенантность — для ЦА-рынка.</div>
+    <div class="card" style="padding:26px;display:flex;flex-direction:column;gap:0;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:12px;" data-i18n="s5_seg_label">Размер рынка</div>
+      <div style="display:flex;align-items:center;gap:20px;">
+        <svg viewBox="0 0 180 180" width="150" height="150" style="flex-shrink:0;">
+          <circle cx="90" cy="90" r="84" fill="#f4f4f5" stroke="#e4e4e7" stroke-width="1.5"/>
+          <text x="90" y="30" text-anchor="middle" font-size="8" fill="#a1a1aa" font-weight="700" font-family="Inter,sans-serif">TAM</text>
+          <circle cx="90" cy="90" r="58" fill="#e4e4e7" stroke="#d4d4d8" stroke-width="1.5"/>
+          <text x="90" y="50" text-anchor="middle" font-size="8" fill="#71717a" font-weight="700" font-family="Inter,sans-serif">SAM</text>
+          <circle cx="90" cy="90" r="32" fill="#18181b" stroke="#09090b" stroke-width="1.5"/>
+          <text x="90" y="87" text-anchor="middle" font-size="9" fill="#fff" font-weight="800" font-family="Inter,sans-serif">SOM</text>
+          <text x="90" y="99" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.65)" font-family="Inter,sans-serif">$18M</text>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:10px;flex:1;">
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="width:10px;height:10px;border-radius:2px;background:#d4d4d8;flex-shrink:0;"></span>
+              <span style="font-size:10px;font-weight:700;color:var(--fg);">TAM</span>
+            </div>
+            <div style="font-family:'Inter',sans-serif;font-size:22px;font-weight:800;color:var(--fg);line-height:1;">$2.1B</div>
+            <div style="font-size:10px;color:var(--muted-fg);" data-i18n="s5_tam">EdTech ЦА к 2027</div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="width:10px;height:10px;border-radius:2px;background:#71717a;flex-shrink:0;"></span>
+              <span style="font-size:10px;font-weight:700;color:var(--fg);">SAM</span>
+            </div>
+            <div style="font-family:'Inter',sans-serif;font-size:22px;font-weight:800;color:var(--fg);line-height:1;">$340M</div>
+            <div style="font-size:10px;color:var(--muted-fg);" data-i18n="s5_sam">Онлайн-образование UZ</div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span style="width:10px;height:10px;border-radius:2px;background:#18181b;flex-shrink:0;"></span>
+              <span style="font-size:10px;font-weight:700;color:var(--fg);">SOM</span>
+            </div>
+            <div style="font-family:'Inter',sans-serif;font-size:22px;font-weight:800;color:var(--fg);line-height:1;">$18M</div>
+            <div style="font-size:10px;color:var(--muted-fg);" data-i18n="s5_som">Достижимо за 3 года</div>
+          </div>
+          <div style="padding:8px 10px;background:var(--muted);border:1px solid var(--border);border-radius:8px;">
+            <span style="font-size:11px;font-weight:700;color:var(--fg);">40%+ </span>
+            <span style="font-size:10px;color:var(--muted-fg);" data-i18n="s5_growth">ежегодный рост</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:8px;">GTM — очерёдность входа</div>
+        <div class="seg-row"><span class="seg-name" style="display:flex;align-items:center;gap:7px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;background:var(--primary);color:#fff;border-radius:4px;font-size:9px;font-weight:800;flex-shrink:0;">1</span><span data-i18n="s5_seg1">Независимые преподаватели</span></span><span class="seg-val">50K+</span></div>
+        <div class="seg-row"><span class="seg-name" style="display:flex;align-items:center;gap:7px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;background:var(--primary);color:#fff;border-radius:4px;font-size:9px;font-weight:800;flex-shrink:0;">2</span><span data-i18n="s5_seg2">Онлайн-школы и центры</span></span><span class="seg-val">3K+</span></div>
+        <div class="seg-row"><span class="seg-name" style="display:flex;align-items:center;gap:7px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;background:#52525b;color:#fff;border-radius:4px;font-size:9px;font-weight:800;flex-shrink:0;">3</span><span data-i18n="s5_seg4">Корпоративное обучение</span></span><span class="seg-val" style="font-size:14px;color:var(--muted-fg);" data-i18n="s5_growing">Растёт</span></div>
+        <div class="seg-row"><span class="seg-name" style="display:flex;align-items:center;gap:7px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;background:#a1a1aa;color:#fff;border-radius:4px;font-size:9px;font-weight:800;flex-shrink:0;">4</span><span data-i18n="s5_seg3">Университеты и ВУЗы</span></span><span class="seg-val">200+</span></div>
       </div>
     </div>
   </div>
@@ -472,56 +702,61 @@ kbd{
 
 <!-- ════════ SLIDE 6: BUSINESS MODEL ════════ -->
 <div class="slide" id="s6">
-  <span class="badge slide-label"><span class="badge-dot"></span>Бизнес-модель</span>
-  <h2 class="slide-title" style="font-size:34px;margin-bottom:20px;">Freemium SaaS — ежемесячная подписка</h2>
+  <span class="badge slide-label"><span class="badge-dot"></span><span data-i18n="s6_badge">Бизнес-модель</span></span>
+  <h2 class="slide-title" style="font-size:34px;margin-bottom:20px;" data-i18n="s6_title">Freemium SaaS — ежемесячная подписка</h2>
   <div class="pricing-grid">
     <div class="price-card">
       <div class="price-tier">Free</div>
       <div class="price-val">$0</div>
-      <div class="price-period">навсегда</div>
+      <div class="price-period" data-i18n="s6_free_period">навсегда</div>
       <div class="price-divider"></div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>Базовая LMS</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>До 50 студентов</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>3 курса</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>Базовое RBAC</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>Сертификаты</div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_free_f1">Базовая LMS</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_free_f2">До 50 студентов</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_free_f3">3 курса</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_free_f4">Базовое RBAC</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="chip_certs">Сертификаты</span></div>
     </div>
     <div class="price-card featured">
       <div class="featured-badge">Core Revenue</div>
       <div class="price-tier">Pro</div>
       <div class="price-val">$29</div>
-      <div class="price-period">в месяц / организация</div>
+      <div class="price-period" data-i18n="s6_pro_period">в месяц / организация</div>
       <div class="price-divider"></div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>AI-инструменты</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>Расширенная аналитика</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>Геймификация</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>Автоматизации</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>Неограниченные студенты</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>PayMe интеграция</div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s3_sol4_title">AI-инструменты</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_pro_f2">Расширенная аналитика</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="chip_gamification">Геймификация</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_pro_f4">Автоматизации</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_pro_f5">Неограниченные студенты</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_pro_f6">PayMe интеграция</span></div>
     </div>
     <div class="price-card">
       <div class="price-tier">Enterprise</div>
       <div class="price-val" style="font-size:26px;margin-top:4px;">Custom</div>
-      <div class="price-period">по договору</div>
+      <div class="price-period" data-i18n="s6_ent_period">по договору</div>
       <div class="price-divider"></div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>Выделенный тенант</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>SLA-поддержка</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>Кастомные интеграции</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>SSO / OAuth</div>
-      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div>White-label опция</div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_ent_f1">Выделенный тенант</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_ent_f2">SLA-поддержка</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_ent_f3">Кастомные интеграции</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span>SSO / OAuth</span></div>
+      <div class="price-feature"><div class="pf-check"><i data-lucide="check" style="width:8px;height:8px;"></i></div><span data-i18n="s6_ent_f5">White-label опция</span></div>
     </div>
   </div>
 </div>
 
 <!-- ════════ SLIDE 7: COMPETITION ════════ -->
 <div class="slide" id="s7">
-  <span class="badge slide-label"><span class="badge-dot"></span>Конкуренция</span>
-  <h2 class="slide-title" style="font-size:34px;margin-bottom:20px;">Локальных конкурентов нашего уровня — нет.</h2>
+  <span class="badge slide-label"><span class="badge-dot"></span><span data-i18n="s7_badge">Конкуренция</span></span>
+  <h2 class="slide-title" style="font-size:34px;margin-bottom:14px;" data-i18n="s7_title">Локальных конкурентов нашего уровня — нет.</h2>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+    <div style="padding:8px 16px;background:var(--primary);border-radius:9px;font-size:12px;color:#fff;font-weight:700;">YuppiCTR закрывает все 5 ключевых пробелов рынка ЦА</div>
+    <div style="padding:8px 16px;background:var(--muted);border:1px solid var(--border);border-radius:9px;font-size:12px;color:var(--muted-fg);">Moodle — 0 из 5</div>
+    <div style="padding:8px 16px;background:var(--muted);border:1px solid var(--border);border-radius:9px;font-size:12px;color:var(--muted-fg);">Teachable — 1 из 5</div>
+  </div>
   <div class="comp-wrap">
     <table class="comp-table">
       <thead>
         <tr>
-          <th>Критерий</th>
+          <th data-i18n="s7_th_crit">Критерий</th>
           <th>Moodle</th>
           <th>Google Classroom</th>
           <th>Teachable</th>
@@ -529,13 +764,13 @@ kbd{
         </tr>
       </thead>
       <tbody>
-        <tr><td>Локальные платежи (PayMe)</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td><td class="ours check">✓ Только мы</td></tr>
-        <tr><td>Мультитенантность</td><td class="partial">⚠ Сложно</td><td class="cross">✕</td><td class="cross">✕</td><td class="ours check">✓ Нативно</td></tr>
-        <tr><td>AI-инструменты</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td><td class="ours" style="color:var(--amber);font-weight:700;">Roadmap</td></tr>
-        <tr><td>Быстрый запуск (&lt;1 дня)</td><td class="cross">✕</td><td class="partial">⚠</td><td class="check">✓</td><td class="ours check">✓</td></tr>
-        <tr><td>RBAC гибкость (6 уровней)</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td><td class="ours check">✓</td></tr>
-        <tr><td>Геймификация</td><td class="cross">✕</td><td class="cross">✕</td><td class="partial">⚠</td><td class="ours check">✓</td></tr>
-        <tr><td>Локализация под ЦА</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td><td class="ours check">✓ Только мы</td></tr>
+        <tr><td data-i18n="s7_r1">Локальные платежи (PayMe)</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td><td class="ours check" data-i18n="s7_only_us">✓ Только мы</td></tr>
+        <tr><td data-i18n="chip_multitenancy">Мультитенантность</td><td class="partial" data-i18n="s7_hard">⚠ Сложно</td><td class="cross">✕</td><td class="cross">✕</td><td class="ours check" data-i18n="s7_native">✓ Нативно</td></tr>
+        <tr><td data-i18n="s3_sol4_title">AI-инструменты</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td><td class="ours" style="color:var(--amber);font-weight:700;">Roadmap</td></tr>
+        <tr><td data-i18n="s7_r4">Быстрый запуск (&lt;1 дня)</td><td class="cross">✕</td><td class="partial">⚠</td><td class="check">✓</td><td class="ours check">✓</td></tr>
+        <tr><td data-i18n="s7_r5">RBAC гибкость (6 уровней)</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td><td class="ours check">✓</td></tr>
+        <tr><td data-i18n="chip_gamification">Геймификация</td><td class="cross">✕</td><td class="cross">✕</td><td class="partial">⚠</td><td class="ours check">✓</td></tr>
+        <tr><td data-i18n="s7_r7">Локализация под ЦА</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td><td class="ours check" data-i18n="s7_only_us">✓ Только мы</td></tr>
       </tbody>
     </table>
   </div>
@@ -545,8 +780,8 @@ kbd{
 <div class="slide" id="s8">
   <div class="tech-layout">
     <div>
-      <span class="badge slide-label"><span class="badge-dot"></span>Технология</span>
-      <h2 class="slide-title" style="font-size:34px;margin-bottom:18px;">Production-ready<br>архитектура с первого дня</h2>
+      <span class="badge slide-label"><span class="badge-dot"></span><span data-i18n="s8_badge">Технология</span></span>
+      <h2 class="slide-title" style="font-size:34px;margin-bottom:18px;" data-i18n="s8_title">Production-ready<br>архитектура с первого дня</h2>
       <div class="tech-block"><div class="tech-block-label">Backend</div><div class="tech-pills"><span class="chip">Flask</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">SQLAlchemy</span></div></div>
       <div class="tech-block"><div class="tech-block-label">Frontend</div><div class="tech-pills"><span class="chip">Jinja2 SSR</span><span class="chip amber">Vue.js →</span></div></div>
       <div class="tech-block"><div class="tech-block-label">Infrastructure</div><div class="tech-pills"><span class="chip">Render</span><span class="chip">Cloudinary</span><span class="chip">Brevo</span></div></div>
@@ -559,7 +794,7 @@ kbd{
       </div>
     </div>
     <div class="arch-visual">
-      <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:14px;">Архитектурные слои</div>
+      <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:14px;" data-i18n="s8_arch_label">Архитектурные слои</div>
       <div class="arch-layer"><div class="arch-dot" style="background:#d97706;"></div><div class="arch-name">AI Routing Layer</div><div class="arch-tech">Multi-provider</div></div>
       <div class="arch-layer"><div class="arch-dot" style="background:#18181b;"></div><div class="arch-name">API / Application</div><div class="arch-tech">Flask + RBAC</div></div>
       <div class="arch-layer"><div class="arch-dot" style="background:#52525b;"></div><div class="arch-name">Multi-tenant Core</div><div class="arch-tech">org_id isolation</div></div>
@@ -576,43 +811,43 @@ kbd{
 
 <!-- ════════ SLIDE 9: TRACTION ════════ -->
 <div class="slide" id="s9">
-  <span class="badge slide-label"><span class="badge-dot"></span>Прогресс</span>
-  <h2 class="slide-title" style="font-size:36px;margin-bottom:20px;">Где мы сейчас</h2>
+  <span class="badge slide-label"><span class="badge-dot"></span><span data-i18n="s9_badge">Прогресс</span></span>
+  <h2 class="slide-title" style="font-size:36px;margin-bottom:20px;" data-i18n="s9_title">Где мы сейчас</h2>
   <div class="traction-layout">
     <div class="traction-card featured">
-      <div class="tract-label">Ранние партнёры</div>
+      <div class="tract-label" data-i18n="s9_partners_label">Ранние партнёры</div>
       <div class="tract-val">2</div>
-      <div style="font-size:12px;color:var(--muted-fg);margin-bottom:4px;">Организации в активном диалоге о пилотном запуске</div>
+      <div style="font-size:12px;color:var(--muted-fg);margin-bottom:4px;" data-i18n="s9_partners_desc">Pre-pilot stage — early adopter community в процессе формирования</div>
       <div class="org-item">
         <div class="org-icon"><i data-lucide="graduation-cap" style="width:13px;height:13px;color:#fafafa;"></i></div>
-        <div><div class="org-name">Turin University Tashkent</div><div class="org-status">Early adopter · переговоры</div></div>
+        <div><div class="org-name">Turin University Tashkent</div><div class="org-status" data-i18n="s9_org1_status">Коммуникации внутри универа · early adopters</div></div>
       </div>
       <div class="org-item">
         <div class="org-icon"><i data-lucide="monitor" style="width:13px;height:13px;color:#fafafa;"></i></div>
-        <div><div class="org-name">Mars IT School</div><div class="org-status">Диалог по пилотной интеграции</div></div>
+        <div><div class="org-name">Mars IT School</div><div class="org-status" data-i18n="s9_org2_status">Диалог по потенциальному использованию</div></div>
       </div>
     </div>
     <div class="traction-card">
-      <div class="tract-label">Статус платформы</div>
-      <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:9px;">Работает end-to-end</div>
+      <div class="tract-label" data-i18n="s9_status_label">Статус платформы</div>
+      <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:9px;" data-i18n="s9_e2e">Работает end-to-end</div>
       <div class="status-row">
         <span class="chip green">Core LMS</span>
-        <span class="chip green">RBAC 6 уровней</span>
-        <span class="chip green">Мультитенантность</span>
-        <span class="chip green">Треки</span>
-        <span class="chip green">Геймификация</span>
-        <span class="chip green">Сертификаты</span>
+        <span class="chip green">RBAC 6 <span data-i18n="chip_levels">уровней</span></span>
+        <span class="chip green" data-i18n="chip_multitenancy">Мультитенантность</span>
+        <span class="chip green" data-i18n="s9_tracks">Треки</span>
+        <span class="chip green" data-i18n="chip_gamification">Геймификация</span>
+        <span class="chip green" data-i18n="chip_certs">Сертификаты</span>
         <span class="chip green">2FA + Audit logs</span>
       </div>
-      <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin:14px 0 9px;">В процессе</div>
+      <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin:14px 0 9px;" data-i18n="s9_inprog">В процессе</div>
       <div class="status-row">
         <span class="chip amber">PayMe Production</span>
         <span class="chip amber">AI v1</span>
         <span class="chip amber">Vue.js Frontend</span>
       </div>
       <div style="margin-top:18px;padding:13px;background:var(--primary);border-radius:9px;">
-        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.85);margin-bottom:2px;">Demo-ready прямо сейчас</div>
-        <div style="font-size:11px;color:rgba(255,255,255,.45);">Платформа готова к live-демонстрации любому потенциальному партнёру</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.85);margin-bottom:2px;" data-i18n="s9_demo_title">Demo-ready прямо сейчас</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.45);" data-i18n="s9_demo_desc">Платформа готова к live-демонстрации любому потенциальному партнёру</div>
       </div>
     </div>
   </div>
@@ -620,58 +855,91 @@ kbd{
 
 <!-- ════════ SLIDE 10: TEAM ════════ -->
 <div class="slide" id="s10">
-  <span class="badge slide-label"><span class="badge-dot"></span>Команда</span>
-  <h2 class="slide-title" style="font-size:36px;margin-bottom:22px;">Основатели</h2>
+  <span class="badge slide-label"><span class="badge-dot"></span><span data-i18n="s10_badge">Команда</span></span>
+  <h2 class="slide-title" style="font-size:36px;margin-bottom:22px;" data-i18n="s10_title">Основатели</h2>
   <div class="team-grid">
     <div class="team-card">
       <div class="team-avatar">Б</div>
       <div class="team-name">Баходир</div>
-      <div class="team-role">Co-Founder & CTO · Lead Engineer</div>
+      <div class="team-role">Co-Founder &amp; CTO · Lead Engineer</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;"><span class="chip">Turin University Tashkent</span><span class="chip">Yandex ML School</span></div>
-      <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:5px;">Ответственность</div>
-      <div class="team-resp">Архитектура платформы · Backend/Frontend · AI-интеграции · Инфраструктура · Техническое развитие YuppiCTR</div>
+      <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:5px;" data-i18n="s10_resp_label">Ответственность</div>
+      <div class="team-resp" data-i18n="s10_b_resp">Архитектура платформы · Backend/Frontend · AI-интеграции · Инфраструктура · Техническое развитие YuppiCTR</div>
     </div>
     <div class="team-card">
       <div class="team-avatar">Ш</div>
       <div class="team-name">Шамсиддин</div>
-      <div class="team-role">Co-Founder & QA Lead</div>
+      <div class="team-role">Co-Founder &amp; QA Lead</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;"><span class="chip">Turin University Tashkent</span><span class="chip">QA Engineering</span></div>
-      <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:5px;">Ответственность</div>
-      <div class="team-resp">Тестирование платформы · Контроль качества · Анализ багов · UX-улучшения · Пользовательский опыт</div>
+      <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:5px;" data-i18n="s10_resp_label">Ответственность</div>
+      <div class="team-resp" data-i18n="s10_sh_resp">Тестирование платформы · Контроль качества · Анализ багов · UX-улучшения · Пользовательский опыт</div>
     </div>
   </div>
-  <p style="margin-top:20px;font-size:12px;color:var(--muted-fg);text-align:center;max-width:520px;">Оба основателя — студенты Turin University in Tashkent. Продукт строится изнутри того же образовательного контекста, для которого создаётся.</p>
+  <p style="margin-top:20px;font-size:12px;color:var(--muted-fg);text-align:center;max-width:520px;" data-i18n="s10_footer">Оба основателя — студенты Turin University in Tashkent. Продукт строится изнутри того же образовательного контекста, для которого создаётся.</p>
 </div>
 
 <!-- ════════ SLIDE 11: ROADMAP ════════ -->
 <div class="slide" id="s11">
   <span class="badge slide-label"><span class="badge-dot"></span>Roadmap</span>
-  <h2 class="slide-title" style="font-size:34px;margin-bottom:22px;">6 месяцев · ключевые вехи</h2>
+  <h2 class="slide-title" style="font-size:34px;margin-bottom:22px;" data-i18n="s11_title">6 месяцев · ключевые вехи</h2>
   <div class="roadmap-wrap">
-    <div class="roadmap-timeline">
-      <div class="rm-phase">
-        <div class="rm-dot done"></div>
-        <div class="rm-phase-period">Сейчас · Месяц 1</div>
-        <div class="rm-phase-title">MVP Core — завершён</div>
-        <div class="rm-items"><span class="chip green">Core LMS</span><span class="chip green">RBAC 6 уровней</span><span class="chip green">Мультитенантность</span><span class="chip green">Геймификация</span><span class="chip green">PayMe интеграция</span><span class="chip green">Demo-ready</span></div>
+    <div class="rm-horizontal">
+      <!-- Phase 1 -->
+      <div class="rm-col">
+        <div class="rm-node done">✓</div>
+        <div class="rm-content done">
+          <div class="rm-period" data-i18n="s11_p1_period">Сейчас · Месяц 1</div>
+          <div class="rm-title" data-i18n="s11_p1_title">MVP Core — завершён</div>
+          <div class="rm-chips">
+            <span class="chip green" style="font-size:10px;">Core LMS</span>
+            <span class="chip green" style="font-size:10px;">RBAC 6 <span data-i18n="chip_levels">уровней</span></span>
+            <span class="chip green" style="font-size:10px;" data-i18n="chip_multitenancy">Мультитенантность</span>
+            <span class="chip green" style="font-size:10px;" data-i18n="chip_gamification">Геймификация</span>
+            <span class="chip green" style="font-size:10px;">Demo-ready</span>
+          </div>
+        </div>
       </div>
-      <div class="rm-phase">
-        <div class="rm-dot"></div>
-        <div class="rm-phase-period">Месяц 2–3</div>
-        <div class="rm-phase-title">Первые пилоты + Production</div>
-        <div class="rm-items"><span class="chip amber">PayMe Production</span><span class="chip amber">Turin UZ пилот</span><span class="chip amber">Mars IT пилот</span><span class="chip amber">Регистрация ИП/ООО</span></div>
+      <!-- Phase 2 -->
+      <div class="rm-col">
+        <div class="rm-node current">→</div>
+        <div class="rm-content current">
+          <div class="rm-period" data-i18n="s11_p2_period">Месяц 2–3</div>
+          <div class="rm-title" data-i18n="s11_p2_title">Первые пилоты + Production</div>
+          <div class="rm-chips">
+            <span class="chip amber" style="font-size:10px;">PayMe Production</span>
+            <span class="chip amber" style="font-size:10px;" data-i18n="s11_turin_pilot">Turin UZ пилот</span>
+            <span class="chip amber" style="font-size:10px;" data-i18n="s11_mars_pilot">Mars IT пилот</span>
+            <span class="chip amber" style="font-size:10px;" data-i18n="s11_reg">Регистрация ИП/ООО</span>
+          </div>
+        </div>
       </div>
-      <div class="rm-phase">
-        <div class="rm-dot"></div>
-        <div class="rm-phase-period">Месяц 3–4</div>
-        <div class="rm-phase-title">AI v1 + Frontend migration</div>
-        <div class="rm-items"><span class="chip">AI Student Assistant</span><span class="chip">AI Teacher Builder</span><span class="chip">Vue.js SPA start</span><span class="chip">First paying customers</span></div>
+      <!-- Phase 3 -->
+      <div class="rm-col">
+        <div class="rm-node upcoming">3</div>
+        <div class="rm-content">
+          <div class="rm-period" data-i18n="s11_p3_period">Месяц 3–4</div>
+          <div class="rm-title">AI v1 + Frontend migration</div>
+          <div class="rm-chips">
+            <span class="chip" style="font-size:10px;">AI Student Assistant</span>
+            <span class="chip" style="font-size:10px;">AI Teacher Builder</span>
+            <span class="chip" style="font-size:10px;">Vue.js SPA</span>
+            <span class="chip" style="font-size:10px;">First paying customers</span>
+          </div>
+        </div>
       </div>
-      <div class="rm-phase">
-        <div class="rm-dot"></div>
-        <div class="rm-phase-period">Месяц 5–6</div>
-        <div class="rm-phase-title">Scale + Analytics + 10 org</div>
-        <div class="rm-items"><span class="chip">10+ организаций</span><span class="chip">Manager Analytics AI</span><span class="chip">Click / Uzcard</span><span class="chip">Mobile roadmap</span></div>
+      <!-- Phase 4 -->
+      <div class="rm-col">
+        <div class="rm-node upcoming">4</div>
+        <div class="rm-content">
+          <div class="rm-period" data-i18n="s11_p4_period">Месяц 5–6</div>
+          <div class="rm-title">Scale + Analytics + 10 org</div>
+          <div class="rm-chips">
+            <span class="chip" style="font-size:10px;" data-i18n="s11_10orgs">10+ организаций</span>
+            <span class="chip" style="font-size:10px;">Manager AI</span>
+            <span class="chip" style="font-size:10px;">Click / Uzcard</span>
+            <span class="chip" style="font-size:10px;">Mobile roadmap</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -679,48 +947,48 @@ kbd{
 
 <!-- ════════ SLIDE 12: ASK ════════ -->
 <div class="slide" id="s12">
-  <span class="badge slide-label"><span class="badge-dot"></span>Партнёрство</span>
-  <h2 class="slide-title" style="font-size:36px;margin-bottom:20px;">Что мы предлагаем</h2>
+  <span class="badge slide-label"><span class="badge-dot"></span><span data-i18n="s12_badge">Партнёрство</span></span>
+  <h2 class="slide-title" style="font-size:36px;margin-bottom:20px;" data-i18n="s12_title">Что мы предлагаем</h2>
   <div class="ask-layout">
     <div class="ask-card dark">
-      <div class="ask-title">Что нам нужно</div>
+      <div class="ask-title" data-i18n="s12_need_title">Что нам нужно</div>
       <div class="ask-item">
         <div class="ask-num">1</div>
-        <div class="ask-item-text"><strong>Офисное пространство</strong>Рабочая среда для команды — ускорит разработку и выстроит процессы</div>
+        <div class="ask-item-text" data-i18n="s12_need1"><strong>Офисное пространство</strong>Рабочая среда для команды — ускорит разработку и выстроит процессы</div>
       </div>
       <div class="ask-item">
         <div class="ask-num">2</div>
-        <div class="ask-item-text"><strong>Профессиональная IT-среда</strong>Доступ к опыту и нетворку в сфере автоматизации и цифровых решений</div>
+        <div class="ask-item-text" data-i18n="s12_need2"><strong>Профессиональная IT-среда</strong>Доступ к опыту и нетворку в сфере автоматизации и цифровых решений</div>
       </div>
       <div class="ask-item">
         <div class="ask-num">3</div>
-        <div class="ask-item-text"><strong>Стратегическое менторство</strong>Экспертиза в построении продукта и выходе на рынок B2B</div>
+        <div class="ask-item-text" data-i18n="s12_need3"><strong>Стратегическое менторство</strong>Экспертиза в построении продукта и выходе на рынок B2B</div>
       </div>
     </div>
     <div class="ask-card light">
-      <div class="ask-title">Что вы получаете</div>
+      <div class="ask-title" data-i18n="s12_get_title">Что вы получаете</div>
       <div class="ask-item">
         <div class="ask-num" style="background:var(--success);color:#fff;border-color:var(--success);">✓</div>
-        <div class="ask-item-text"><strong>EdTech-направление в экосистеме</strong>YuppiCTR — ваш выход в быстрорастущий сектор EdTech ЦА</div>
+        <div class="ask-item-text" data-i18n="s12_get1"><strong>EdTech-направление в экосистеме</strong>YuppiCTR — ваш выход в быстрорастущий сектор EdTech ЦА</div>
       </div>
       <div class="ask-item">
         <div class="ask-num" style="background:var(--success);color:#fff;border-color:var(--success);">✓</div>
-        <div class="ask-item-text"><strong>Корпоративное обучение для клиентов</strong>Платформа готова для обучения сотрудников ваших 1С/ERP-клиентов</div>
+        <div class="ask-item-text" data-i18n="s12_get2"><strong>Корпоративное обучение для клиентов</strong>Ваши 1С/ERP-клиенты уже нуждаются в обучении сотрудников. YuppiCTR — готовый LMS-слой поверх их систем автоматизации.</div>
       </div>
       <div class="ask-item">
         <div class="ask-num" style="background:var(--success);color:#fff;border-color:var(--success);">✓</div>
-        <div class="ask-item-text"><strong>Early stake в региональном продукте</strong>Участие в развитии первой полноценной LMS-платформы Центральной Азии</div>
+        <div class="ask-item-text" data-i18n="s12_get3"><strong>Early stake в региональном продукте</strong>Участие в развитии первой полноценной LMS-платформы Центральной Азии</div>
       </div>
       <div class="ask-item">
         <div class="ask-num" style="background:var(--success);color:#fff;border-color:var(--success);">✓</div>
-        <div class="ask-item-text"><strong>Совместная дистрибуция</strong>YuppiCTR как продукт внутри вашей клиентской базы и партнёрской сети</div>
+        <div class="ask-item-text" data-i18n="s12_get4"><strong>Совместная дистрибуция</strong>YuppiCTR как продукт внутри вашей клиентской базы и партнёрской сети</div>
       </div>
     </div>
   </div>
   <div class="cta-row">
     <button class="cta-btn" onclick="alert('YuppiCTR — demo ready.\nБаходир & Шамсиддин\n\nyuppictr.com')">
       <i data-lucide="play-circle" style="width:15px;height:15px;"></i>
-      Запросить live-демо
+      <span data-i18n="s12_cta">Запросить live-демо</span>
     </button>
   </div>
 </div>
@@ -739,10 +1007,283 @@ kbd{
 </nav>
 
 <div class="kbd-hint">
-  <kbd>←</kbd><kbd>→</kbd> для навигации
+  <kbd>←</kbd><kbd>→</kbd> <span data-i18n="kbd_hint">для навигации</span>
 </div>
 
 <script>
+// ── TRANSLATIONS ──────────────────────────
+const translations = {
+  ru: {
+    s1_sub: 'Shopify для онлайн-школ в Центральной Азии — мультитенантная SaaS LMS-платформа нового поколения',
+    s1_demo: 'Demo-ready сейчас',
+    s2_badge: 'Проблема',
+    s2_title: 'Образовательный рынок ЦА<br>не имеет своей инфраструктуры',
+    s2_desc: 'Преподаватели, школы и университеты Центральной Азии работают с инструментами, которые не созданы для них.',
+    s2_p1_title: 'Нет пути к запуску',
+    s2_p1_desc: 'Независимые преподаватели не могут быстро запустить онлайн-школу. Нужна сложная техническая интеграция — Telegram-боты, кастомные системы, Google Forms.',
+    s2_p2_title: 'Устаревшие LMS',
+    s2_p2_desc: 'Университеты используют Moodle — сложный в настройке, без локальных платежей, без AI, без современного UX. Google Classroom — слишком упрощённый.',
+    s2_p3_title: 'Нет локальной экосистемы',
+    s2_p3_desc: 'Teachable, Kajabi — западные продукты. Не принимают PayMe/Uzcard, нет поддержки UZS, нет локализации под ЦА-рынок, нет AI-инструментов.',
+    s3_badge: 'Решение',
+    s3_title: 'YuppiCTR — запуск<br>онлайн-школы за <span style="color:var(--muted-fg);">часы,<br>не месяцы.</span>',
+    s3_desc: 'Мультитенантная SaaS LMS-платформа, адаптированная под реалии Центральной Азии — с локальными платежами, AI-инструментами и гибкой архитектурой для любого типа образовательной организации.',
+    chip_multitenancy: 'Мультитенантность',
+    chip_levels: 'уровней',
+    chip_gamification: 'Геймификация',
+    chip_certs: 'Сертификаты',
+    chip_done: '✓ Готово',
+    chip_toprod: '→ В продакшн',
+    chip_indev: '→ В разработке',
+    s3_sol1_title: 'Для преподавателей',
+    s3_sol1_desc: 'Создай курс, загрузи контент, подключи оплату — всё в одном интерфейсе. Без разработчика.',
+    s3_sol2_title: 'Для онлайн-школ',
+    s3_sol2_desc: 'Управляй командой, студентами, курсами и финансами в едином пространстве. Масштабируйся без смены платформы.',
+    s3_sol3_title: 'Для университетов',
+    s3_sol3_desc: 'Корпоративный тенант с изолированной средой, интеграцией с внутренними системами и enterprise-поддержкой.',
+    s3_sol4_title: 'AI-инструменты',
+    s3_sol4_desc: 'Генерация контента, персонализация обучения и аналитика для каждой роли — от студента до менеджера.',
+    s4_badge: 'Продукт',
+    s4_title: 'Что уже построено',
+    s4_f1_desc: 'Курсы, модули, уроки — 7 типов контента. Треки с вложенностью, прогресс студентов, дедлайны.',
+    s4_f2_desc: 'Owner → Admin → Manager → Submanager → Teacher → Student. Гибкое управление правами.',
+    s4_f3_desc: 'Каждая организация — изолированное пространство. Университеты, школы и соло-преподаватели на одной платформе.',
+    s4_f4_desc: 'XP-очки, бейджи, лидерборды, сертификаты. Повышает вовлечённость и completion rate студентов.',
+    s4_f5_desc: 'Локальная платёжная интеграция. Прямая оплата в UZS без международных комиссий и конвертации.',
+    s4_f6_desc: 'Multi-provider routing (OpenAI/Gemini/Mistral/Groq). AI-ассистент, генерация контента, аналитика.',
+    s5_badge: 'Рынок',
+    s5_title: 'Быстрорастущий рынок<br>с нулевой локальной<br>конкуренцией',
+    s5_tam: 'TAM — EdTech рынок Центральной Азии к 2027',
+    s5_sam: 'SAM — Онлайн-образование Узбекистана',
+    s5_som: 'SOM — Достижимый сегмент (3 года)',
+    s5_growth: 'Ежегодный рост онлайн-обучения в регионе',
+    s5_seg_label: 'Целевые сегменты Узбекистана',
+    s5_seg1: 'Независимые преподаватели',
+    s5_seg2: 'Онлайн-школы и центры',
+    s5_seg3: 'Университеты и ВУЗы',
+    s5_seg4: 'Корпоративное обучение',
+    s5_growing: 'Растёт',
+    s5_fact_label: 'Ключевой факт',
+    s5_fact_text: 'Ни один конкурент не предлагает полный стек — платежи + AI + мультитенантность — для ЦА-рынка.',
+    s6_badge: 'Бизнес-модель',
+    s6_title: 'Freemium SaaS — ежемесячная подписка',
+    s6_free_period: 'навсегда',
+    s6_free_f1: 'Базовая LMS',
+    s6_free_f2: 'До 50 студентов',
+    s6_free_f3: '3 курса',
+    s6_free_f4: 'Базовое RBAC',
+    s6_pro_period: 'в месяц / организация',
+    s6_pro_f2: 'Расширенная аналитика',
+    s6_pro_f4: 'Автоматизации',
+    s6_pro_f5: 'Неограниченные студенты',
+    s6_pro_f6: 'PayMe интеграция',
+    s6_ent_period: 'по договору',
+    s6_ent_f1: 'Выделенный тенант',
+    s6_ent_f2: 'SLA-поддержка',
+    s6_ent_f3: 'Кастомные интеграции',
+    s6_ent_f5: 'White-label опция',
+    s7_badge: 'Конкуренция',
+    s7_title: 'Локальных конкурентов нашего уровня — нет.',
+    s7_th_crit: 'Критерий',
+    s7_r1: 'Локальные платежи (PayMe)',
+    s7_only_us: '✓ Только мы',
+    s7_hard: '⚠ Сложно',
+    s7_native: '✓ Нативно',
+    s7_r4: 'Быстрый запуск (&lt;1 дня)',
+    s7_r5: 'RBAC гибкость (6 уровней)',
+    s7_r7: 'Локализация под ЦА',
+    s8_badge: 'Технология',
+    s8_title: 'Production-ready<br>архитектура с первого дня',
+    s8_arch_label: 'Архитектурные слои',
+    s9_badge: 'Прогресс',
+    s9_title: 'Где мы сейчас',
+    s9_partners_label: 'Ранние партнёры',
+    s9_partners_desc: 'Организации в активном диалоге о пилотном запуске',
+    s9_org1_status: 'Early adopter · переговоры',
+    s9_org2_status: 'Диалог по пилотной интеграции',
+    s9_status_label: 'Статус платформы',
+    s9_e2e: 'Работает end-to-end',
+    s9_tracks: 'Треки',
+    s9_inprog: 'В процессе',
+    s9_demo_title: 'Demo-ready прямо сейчас',
+    s9_demo_desc: 'Платформа готова к live-демонстрации любому потенциальному партнёру',
+    s10_badge: 'Команда',
+    s10_title: 'Основатели',
+    s10_resp_label: 'Ответственность',
+    s10_b_resp: 'Архитектура платформы · Backend/Frontend · AI-интеграции · Инфраструктура · Техническое развитие YuppiCTR',
+    s10_sh_resp: 'Тестирование платформы · Контроль качества · Анализ багов · UX-улучшения · Пользовательский опыт',
+    s10_footer: 'Оба основателя — студенты Turin University in Tashkent. Продукт строится изнутри того же образовательного контекста, для которого создаётся.',
+    s11_title: '6 месяцев · ключевые вехи',
+    s11_p1_period: 'Сейчас · Месяц 1',
+    s11_p1_title: 'MVP Core — завершён',
+    s11_payme_int: 'PayMe интеграция',
+    s11_p2_period: 'Месяц 2–3',
+    s11_p2_title: 'Первые пилоты + Production',
+    s11_turin_pilot: 'Turin UZ пилот',
+    s11_mars_pilot: 'Mars IT пилот',
+    s11_reg: 'Регистрация ИП/ООО',
+    s11_p3_period: 'Месяц 3–4',
+    s11_p4_period: 'Месяц 5–6',
+    s11_10orgs: '10+ организаций',
+    s12_badge: 'Партнёрство',
+    s12_title: 'Что мы предлагаем',
+    s12_need_title: 'Что нам нужно',
+    s12_need1: '<strong>Офисное пространство</strong>Рабочая среда для команды — ускорит разработку и выстроит процессы',
+    s12_need2: '<strong>Профессиональная IT-среда</strong>Доступ к опыту и нетворку в сфере автоматизации и цифровых решений',
+    s12_need3: '<strong>Стратегическое менторство</strong>Экспертиза в построении продукта и выходе на рынок B2B',
+    s12_get_title: 'Что вы получаете',
+    s12_get1: '<strong>EdTech-направление в экосистеме</strong>YuppiCTR — ваш выход в быстрорастущий сектор EdTech ЦА',
+    s12_get2: '<strong>Корпоративное обучение для клиентов</strong>Платформа готова для обучения сотрудников ваших 1С/ERP-клиентов',
+    s12_get3: '<strong>Early stake в региональном продукте</strong>Участие в развитии первой полноценной LMS-платформы Центральной Азии',
+    s12_get4: '<strong>Совместная дистрибуция</strong>YuppiCTR как продукт внутри вашей клиентской базы и партнёрской сети',
+    s12_cta: 'Запросить live-демо',
+    kbd_hint: 'для навигации',
+  },
+  uz: {
+    s1_sub: "Markaziy Osiyodagi onlayn maktablar uchun Shopify — yangi avlod ko'p ijarachilik SaaS LMS platformasi",
+    s1_demo: 'Demo-ready hozir',
+    s2_badge: 'Muammo',
+    s2_title: "Markaziy Osiyo ta'lim bozori<br>o'z infratuzilmasiga ega emas",
+    s2_desc: "Markaziy Osiyo o'qituvchilari, maktablar va universitetlari ular uchun yaratilmagan vositalar bilan ishlaydi.",
+    s2_p1_title: 'Ishga tushirish yo\'li yo\'q',
+    s2_p1_desc: "Mustaqil o'qituvchilar tez onlayn maktab ochishda qiynaladi. Murakkab texnik integratsiya kerak — Telegram botlar, maxsus tizimlar, Google Forms.",
+    s2_p2_title: 'Eskirgan LMS',
+    s2_p2_desc: "Universitetlar Moodle ishlatadi — sozlash qiyin, mahalliy to'lovlarsiz, AI yo'q, zamonaviy UX yo'q. Google Classroom — juda sodda.",
+    s2_p3_title: 'Mahalliy ekosistema yo\'q',
+    s2_p3_desc: "Teachable, Kajabi — g'arbiy mahsulotlar. PayMe/Uzcard qabul qilmaydi, UZS qo'llab-quvvatlanmaydi, MO bozori uchun lokalizatsiya yo'q, AI vositalari yo'q.",
+    s3_badge: 'Yechim',
+    s3_title: "YuppiCTR — onlayn maktabni<br>oylar emas, <span style=\"color:var(--muted-fg);\">soatlar ichida<br>ishga tushiring.</span>",
+    s3_desc: "Ko'p ijarachilik SaaS LMS platformasi, Markaziy Osiyo realiyalariga moslashtirilgan — mahalliy to'lovlar, AI vositalari va har turdagi ta'lim tashkiloti uchun moslashuvchan arxitektura bilan.",
+    chip_multitenancy: "Ko'p ijarachilik",
+    chip_levels: 'daraja',
+    chip_gamification: 'Geymifikatsiya',
+    chip_certs: 'Sertifikatlar',
+    chip_done: '✓ Tayyor',
+    chip_toprod: '→ Prodakshnga',
+    chip_indev: '→ Ishlab chiqilmoqda',
+    s3_sol1_title: "O'qituvchilar uchun",
+    s3_sol1_desc: "Kurs yarating, kontent yuklang, to'lovni ulang — hammasi bitta interfeysda. Dasturchisiz.",
+    s3_sol2_title: 'Onlayn maktablar uchun',
+    s3_sol2_desc: "Jamoa, talabalar, kurslar va moliyani yagona maydonda boshqaring. Platformani o'zgartirmasdan kengaying.",
+    s3_sol3_title: 'Universitetlar uchun',
+    s3_sol3_desc: "Ichki tizimlar integratsiyasi va enterprise qo'llab-quvvatlash bilan izolyatsiyalangan muhitdagi korporativ ijara.",
+    s3_sol4_title: 'AI vositalari',
+    s3_sol4_desc: "Kontent generatsiyasi, o'rganishni personallashtirish va har bir rol uchun tahlil — talabadan menejerga.",
+    s4_badge: 'Mahsulot',
+    s4_title: 'Nima qurilgan',
+    s4_f1_desc: "Kurslar, modullar, darslar — 7 turdagi kontent. Ichma-ich treklar, talabalar progressi, muddatlar.",
+    s4_f2_desc: "Owner → Admin → Manager → Submanager → Teacher → Student. Moslashuvchan huquqlar boshqaruvi.",
+    s4_f3_desc: "Har bir tashkilot — izolyatsiyalangan maydon. Universitetlar, maktablar va yakka o'qituvchilar bitta platformada.",
+    s4_f4_desc: "XP ballar, nishonlar, liderboardlar, sertifikatlar. Talabalar jalbi va completion rate ni oshiradi.",
+    s4_f5_desc: "Mahalliy to'lov integratsiyasi. UZS da to'g'ridan-to'g'ri to'lov, xalqaro komissiyalar va konvertatsiyasiz.",
+    s4_f6_desc: "Multi-provayder yo'naltirish (OpenAI/Gemini/Mistral/Groq). AI assistent, kontent generatsiyasi, tahlil.",
+    s5_badge: 'Bozor',
+    s5_title: "Mahalliy raqobat yo'q,<br>tez o'sib borayotgan<br>bozor",
+    s5_tam: "TAM — 2027 yilga qadar Markaziy Osiyo EdTech bozori",
+    s5_sam: "SAM — O'zbekiston onlayn ta'limi",
+    s5_som: "SOM — Erishish mumkin bo'lgan segment (3 yil)",
+    s5_growth: "Mintaqada onlayn ta'limning yillik o'sishi",
+    s5_seg_label: "O'zbekistonning maqsadli segmentlari",
+    s5_seg1: "Mustaqil o'qituvchilar",
+    s5_seg2: 'Onlayn maktablar va markazlar',
+    s5_seg3: 'Universitetlar va OTMlar',
+    s5_seg4: "Korporativ ta'lim",
+    s5_growing: "O'smoqda",
+    s5_fact_label: 'Asosiy fakt',
+    s5_fact_text: "Hech bir raqib MO bozori uchun to'liq stekni — to'lovlar + AI + ko'p ijarachilik — taklif qilmaydi.",
+    s6_badge: 'Biznes-model',
+    s6_title: "Freemium SaaS — oylik obuna",
+    s6_free_period: 'abadiy',
+    s6_free_f1: 'Asosiy LMS',
+    s6_free_f2: '50 talabagacha',
+    s6_free_f3: '3 ta kurs',
+    s6_free_f4: 'Asosiy RBAC',
+    s6_pro_period: 'oyiga / tashkilot',
+    s6_pro_f2: 'Kengaytirilgan tahlil',
+    s6_pro_f4: 'Avtomatlashtirish',
+    s6_pro_f5: 'Cheksiz talabalar',
+    s6_pro_f6: 'PayMe integratsiyasi',
+    s6_ent_period: 'shartnoma bo\'yicha',
+    s6_ent_f1: 'Alohida ijara',
+    s6_ent_f2: 'SLA qo\'llab-quvvatlash',
+    s6_ent_f3: 'Maxsus integratsiyalar',
+    s6_ent_f5: 'White-label opsiyasi',
+    s7_badge: 'Raqobat',
+    s7_title: "Bizning darajamizda mahalliy raqiblar yo'q.",
+    s7_th_crit: 'Mezon',
+    s7_r1: "Mahalliy to'lovlar (PayMe)",
+    s7_only_us: '✓ Faqat biz',
+    s7_hard: '⚠ Qiyin',
+    s7_native: '✓ Nativ',
+    s7_r4: 'Tez ishga tushirish (&lt;1 kun)',
+    s7_r5: 'RBAC moslashuvchanligi (6 daraja)',
+    s7_r7: 'MO uchun lokalizatsiya',
+    s8_badge: 'Texnologiya',
+    s8_title: 'Production-ready<br>arxitektura birinchi kundan',
+    s8_arch_label: 'Arxitektura qatlamlari',
+    s9_badge: 'Jarayon',
+    s9_title: 'Hozir qayerdamiz',
+    s9_partners_label: 'Dastlabki hamkorlar',
+    s9_partners_desc: 'Pilot ishga tushirish bo\'yicha faol muloqotdagi tashkilotlar',
+    s9_org1_status: 'Early adopter · muzokaralar',
+    s9_org2_status: 'Pilot integratsiya bo\'yicha muloqot',
+    s9_status_label: 'Platforma holati',
+    s9_e2e: 'End-to-end ishlaydi',
+    s9_tracks: 'Treklar',
+    s9_inprog: 'Jarayonda',
+    s9_demo_title: 'Hoziroq Demo-ready',
+    s9_demo_desc: "Platforma har qanday potentsial hamkorga jonli namoyish uchun tayyor",
+    s10_badge: 'Jamoa',
+    s10_title: 'Asoschilari',
+    s10_resp_label: "Mas'uliyat",
+    s10_b_resp: 'Platforma arxitekturasi · Backend/Frontend · AI integratsiyalari · Infratuzilma · YuppiCTR texnik rivojlanishi',
+    s10_sh_resp: 'Platforma testlash · Sifat nazorati · Xatolarni tahlil · UX-yaxshilanishlar · Foydalanuvchi tajribasi',
+    s10_footer: "Ikki asoschi ham Turin University in Tashkent talabalari. Mahsulot yaratilayotgan ta'lim kontekstining ichidan quriladi.",
+    s11_title: '6 oy · asosiy bosqichlar',
+    s11_p1_period: 'Hozir · 1-oy',
+    s11_p1_title: 'MVP Core — yakunlandi',
+    s11_payme_int: 'PayMe integratsiyasi',
+    s11_p2_period: '2–3-oy',
+    s11_p2_title: 'Birinchi pilotlar + Production',
+    s11_turin_pilot: 'Turin UZ pilot',
+    s11_mars_pilot: 'Mars IT pilot',
+    s11_reg: "YaTT/MChJ ro'yxatdan o'tish",
+    s11_p3_period: '3–4-oy',
+    s11_p4_period: '5–6-oy',
+    s11_10orgs: '10+ tashkilot',
+    s12_badge: 'Hamkorlik',
+    s12_title: 'Nima taklif qilamiz',
+    s12_need_title: 'Bizga nima kerak',
+    s12_need1: '<strong>Ofis maydoni</strong>Jamoa uchun ish muhiti — ishlanmani tezlashtiradi va jarayonlarni yo\'lga qo\'yadi',
+    s12_need2: '<strong>Professional IT muhiti</strong>Avtomatlashtirish va raqamli yechimlar sohasidagi tajriba va tarmoqqa kirish',
+    s12_need3: '<strong>Strategik mentorlik</strong>Mahsulot yaratish va B2B bozorga chiqishda ekspertiza',
+    s12_get_title: 'Siz nimaga erishasiz',
+    s12_get1: "<strong>Ekotizimda EdTech yo'nalishi</strong>YuppiCTR — tez o'sib borayotgan MO EdTech sektoriga chiqishingiz",
+    s12_get2: "<strong>Mijozlar uchun korporativ ta'lim</strong>Platforma sizning 1C/ERP mijozlaringiz xodimlarini o'qitishga tayyor",
+    s12_get3: "<strong>Mintaqaviy mahsulotda Early stake</strong>Markaziy Osiyoning birinchi to'liq LMS platformasini rivojlantirishda ishtirok",
+    s12_get4: "<strong>Birgalikda distribyutsiya</strong>YuppiCTR sizning mijozlar bazangiz va hamkorlar tarmog'ingiz ichidagi mahsulot sifatida",
+    s12_cta: 'Live-demo so\'rash',
+    kbd_hint: 'navigatsiya uchun',
+  }
+};
+
+let currentLang = 'ru';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang][key] !== undefined) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  document.documentElement.lang = lang === 'uz' ? 'uz' : 'ru';
+  lucide.createIcons();
+}
+
 // ── PIXEL CANVAS ──────────────────────────
 (function(){
   var canvas=document.getElementById('heroCanvas');
@@ -840,12 +1381,18 @@ function updateNav(){
 }
 
 function goTo(n){
+  n=Math.max(0,Math.min(n,total-1));
   if(n===cur)return;
   slides[cur].classList.remove('active');
   slides[cur].classList.add('exit');
   const prev=slides[cur];
-  setTimeout(()=>prev.classList.remove('exit'),400);
-  cur=Math.max(0,Math.min(n,total-1));
+  setTimeout(()=>{
+    prev.style.transition='none';
+    prev.classList.remove('exit');
+    void prev.offsetWidth;
+    prev.style.transition='';
+  },400);
+  cur=n;
   slides[cur].classList.add('active');
   updateNav();
   lucide.createIcons();
